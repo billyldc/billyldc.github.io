@@ -3,7 +3,7 @@
 
 1. **Optimal Stopping with a Predicted Prior**  
    作者: Tian Bai, Zhiyi Huang, Chui Shan Lee, Dongchen Li  
-   *第 27 届 ACM 经济与计算大会 (**EC**) 2026*.  
+   *The 27th ACM Conference on Economics and Computation (**EC**) 2026*.  
    [arXiv](https://arxiv.org/abs/2511.03289)
 
 1. **Discovering Expert-Level Nash Equilibrium Algorithms with Large Language Models**
