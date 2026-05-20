@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git push:*)",
+      "Read(//Users/ldc123/Downloads/**)",
+      "Bash(cp /Users/ldc123/Downloads/google2388c2732b1a9873.html \"/Users/ldc123/Desktop/Desktop_Reflextion/资料集/我的资料/personal_homepage_个人主页/google2388c2732b1a9873.html\")"
+    ]
+  }
+}
