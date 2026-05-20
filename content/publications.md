@@ -3,12 +3,12 @@
 
 1. **Optimal Stopping with a Predicted Prior**  
    作者: Tian Bai, Zhiyi Huang, Chui Shan Lee, Dongchen Li  
-   *arXiv 2025*.  
+   *第 27 届 ACM 经济与计算大会 (**EC**) 2026*.  
    [arXiv](https://arxiv.org/abs/2511.03289)
 
 1. **Discovering Expert-Level Nash Equilibrium Algorithms with Large Language Models**
    作者: Hanyu Li, Dongchen Li, Xiaotie Deng
-   *arXiv 2025*.  
+   ***Nature Communications** 2026*.  
    [arXiv](https://arxiv.org/abs/2508.11874)
 
 1. **Prophet Secretary and Matching: the Significance of the Largest Item**  
@@ -39,12 +39,12 @@
 
 1. **Optimal Stopping with a Predicted Prior**  
    Authors: Tian Bai, Zhiyi Huang, Chui Shan Lee, Dongchen Li  
-   *arXiv 2025*.  
+   *The 27th ACM Conference on Economics and Computation (**EC**) 2026*.  
    [arXiv](https://arxiv.org/abs/2511.03289)
 
 1. **Discovering Expert-Level Nash Equilibrium Algorithms with Large Language Models**
    Authors: Hanyu Li, Dongchen Li, Xiaotie Deng
-   *arXiv 2025*.  
+   ***Nature Communications** 2026*.  
    [arXiv](https://arxiv.org/abs/2508.11874)
 
 1. **Prophet Secretary and Matching: the Significance of the Largest Item**  
