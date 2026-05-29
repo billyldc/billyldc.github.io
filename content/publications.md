@@ -8,7 +8,7 @@
 
 1. **Discovering Expert-Level Nash Equilibrium Algorithms with Large Language Models**
    作者: Hanyu Li, Dongchen Li, Xiaotie Deng
-   ***Nature Communications** 2026*.  
+   ***Nature Communications** 2026* (accepted).  
    [arXiv](https://arxiv.org/abs/2508.11874)
 
 1. **Prophet Secretary and Matching: the Significance of the Largest Item**  
@@ -44,7 +44,7 @@
 
 1. **Discovering Expert-Level Nash Equilibrium Algorithms with Large Language Models**
    Authors: Hanyu Li, Dongchen Li, Xiaotie Deng
-   ***Nature Communications** 2026*.  
+   ***Nature Communications** 2026* (accepted).  
    [arXiv](https://arxiv.org/abs/2508.11874)
 
 1. **Prophet Secretary and Matching: the Significance of the Largest Item**  
