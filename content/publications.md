@@ -14,7 +14,8 @@
 1. **Prophet Secretary and Matching: the Significance of the Largest Item**  
    作者: Ziyun Chen, Zhiyi Huang, Dongchen Li, Zhihao Gavin Tang  
    *36th ACM-SIAM Symposium on Discrete Algorithms (**SODA**) 2025*.  
-   [arXiv](https://arxiv.org/abs/2411.01191) · [SODA25](./files/SODA25_Prophet_Secretary_and_Matching_the_Significance_of_the_Largest_Item.pdf)
+   *ACM Transactions on Algorithms (**TALG**) 2026* (录用稿已上线).  
+   [arXiv](https://arxiv.org/abs/2411.01191) · [SODA25](./files/SODA25_Prophet_Secretary_and_Matching_the_Significance_of_the_Largest_Item.pdf) · [TALG26](https://doi.org/10.1145/3811027)
 
 1. **Automating approximation analysis for Nash equilibria algorithms in two-player games**  
    作者: Xiaotie Deng, Dongchen Li, Hanyu Li  
@@ -50,7 +51,8 @@
 1. **Prophet Secretary and Matching: the Significance of the Largest Item**  
    Authors: Ziyun Chen, Zhiyi Huang, Dongchen Li, Zhihao Gavin Tang  
    *36th ACM-SIAM Symposium on Discrete Algorithms (**SODA**) 2025*.  
-   [arXiv](https://arxiv.org/abs/2411.01191) · [SODA25](./files/SODA25_Prophet_Secretary_and_Matching_the_Significance_of_the_Largest_Item.pdf)
+   *ACM Transactions on Algorithms (**TALG**) 2026* (accepted manuscript online).  
+   [arXiv](https://arxiv.org/abs/2411.01191) · [SODA25](./files/SODA25_Prophet_Secretary_and_Matching_the_Significance_of_the_Largest_Item.pdf) · [TALG26](https://doi.org/10.1145/3811027)
 
 1. **Automating approximation analysis for Nash equilibria algorithms in two-player games**  
    Authors: Xiaotie Deng, Dongchen Li, Hanyu Li  

@@ -391,7 +391,7 @@ function stylePublicationLinks() {
       return;
     }
 
-    if (/tcs|iandc|information and computation|jcss|sicomp/.test(text.toLowerCase())) {
+    if (/tcs|iandc|information and computation|jcss|sicomp|^talg/.test(text.toLowerCase())) {
       a.classList.add("pub-link", "pub-link--journal");
       return;
     }
