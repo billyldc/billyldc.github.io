@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineup — A personal operating system for working with AI</title>
-<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Three short films show how Lineup coordinates agents, connects devices and routes model requests.">
+<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Three short films show how Lineup coordinates agents, connects devices and uses Ego Lite to search for flights.">
 <meta name="author" content="Dongchen Li">
 <meta property="og:title" content="Lineup by Dongchen Li">
-<meta property="og:description" content="Follow one request, watch three projects run in parallel and explore the architecture behind them.">
+<meta property="og:description" content="Follow one request, watch three projects run in parallel and follow a flight search through Lineup and Ego Lite.">
 <meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg?v=3">
 <meta property="og:url" content="https://billyldc.github.io/lineup/">
 <link rel="canonical" href="https://billyldc.github.io/lineup/">
@@ -129,48 +129,46 @@
   </section>
   <section id="architecture" class="demo">
     <div class="wrap">
-      <h2 lang="zh">从一条消息看 Lineup 的底层架构</h2>
-      <h2 lang="en">Inside Lineup, one message at a time</h2>
-      <p lang="zh">「把消融表里掉分最多的一项，写成一句组会结论。」我没附表格，也没指定设备。跟着这句话，看 Lineup 如何找到 MacBook 上的原对话，把表格交给模型，再把结论带回来。</p>
-      <p lang="en">“Which change hurt our score most? Give me one sentence for the lab meeting.” I didn’t attach the table or pick a device. Follow the message to the thread on my MacBook and see how the answer gets back.</p>
+      <h2 lang="zh">去上海开会，Lineup 怎么帮我挑机票？</h2>
+      <h2 lang="en">How Lineup finds a flight for my meeting</h2>
+      <p lang="zh">「周五去上海开会，帮我挑张便宜的机票，先别买。」从手机上这句话开始，看 Lineup 怎么找到上次聊过的会议安排，让 Mac mini 上的 Agent 用 Ego Lite 浏览器查票，再把建议带回手机。</p>
+      <p lang="en">“Find a cheap flight to Shanghai for Friday’s meeting. Don’t book yet.” Follow that message from One Page to a Mac mini, where the agent uses the meeting details and the Ego Lite browser to compare flights.</p>
       <div class="theater">
-        <video controls playsinline preload="none" poster="architecture.jpg?v=2" src="architecture.mp4?v=2" aria-label="One message through Lineup / 一条消息的生命周期">
-          <a href="architecture.mp4?v=2">Lineup · MP4</a>
+        <video controls playsinline preload="none" poster="architecture.jpg?v=3" src="architecture.mp4?v=3" aria-label="Lineup and Ego Lite / 从一次查票看 Lineup 的底层架构">
+          <a href="architecture.mp4?v=3">Lineup · MP4</a>
         </video>
         <div class="chapters">
-          <button data-time="0"><time>0:00</time><span lang="zh">One Page 发送</span><span lang="en">One Page</span></button>
-          <button data-time="12"><time>0:12</time><span lang="zh">找到原对话</span><span lang="en">Find a thread</span></button>
-          <button data-time="30"><time>0:30</time><span lang="zh">云端排队</span><span lang="en">Queue a message</span></button>
-          <button data-time="42"><time>0:42</time><span lang="zh">Mac 取件</span><span lang="en">Mac pickup</span></button>
-          <button data-time="54"><time>0:54</time><span lang="zh">模型与 VPN</span><span lang="en">llm-router & VPN</span></button>
-          <button data-time="66"><time>1:06</time><span lang="zh">重启后接续</span><span lang="en">Resume after restart</span></button>
-          <button data-time="72"><time>1:12</time><span lang="zh">核对回执</span><span lang="en">Verify the reply</span></button>
-          <button data-time="84"><time>1:24</time><span lang="zh">回音与原文</span><span lang="en">Open the answer</span></button>
+          <button data-time="0"><time>0:00</time><span lang="zh">一句话查票</span><span lang="en">The request</span></button>
+          <button data-time="6"><time>0:06</time><span lang="zh">找到出差对话</span><span lang="en">Find the trip</span></button>
+          <button data-time="18"><time>0:18</time><span lang="zh">Mac mini 接手</span><span lang="en">Mac mini pickup</span></button>
+          <button data-time="24"><time>0:24</time><span lang="zh">模型与网络</span><span lang="en">Model & network</span></button>
+          <button data-time="30"><time>0:30</time><span lang="zh">倒推落地时间</span><span lang="en">Landing deadline</span></button>
+          <button data-time="42"><time>0:42</time><span lang="zh">Ego Lite 查票</span><span lang="en">Ego Lite search</span></button>
+          <button data-time="60"><time>1:00</time><span lang="zh">比时间和票价</span><span lang="en">Compare fares</span></button>
+          <button data-time="78"><time>1:18</time><span lang="zh">回到原对话</span><span lang="en">Get the answer</span></button>
         </div>
       </div>
       <div class="caption">
-        <a href="architecture.jpg?v=2" target="_blank" rel="noopener"><span lang="zh">查看消息路径图</span><span lang="en">Open the route map</span> ↗</a>
-        <a href="architecture.mp4?v=2" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+        <a href="architecture.jpg?v=3" target="_blank" rel="noopener"><span lang="zh">查看示例行程</span><span lang="en">Sample itinerary</span> ↗</a>
+        <a href="architecture.mp4?v=3" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
       </div>
       <details>
-        <summary><span lang="zh">查看这条消息调用的接口与回执</span><span lang="en">Explore the calls and receipts</span></summary>
+        <summary><span lang="zh">从这次查票看 Lineup 的底层架构</span><span lang="en">Inside Lineup and Ego Lite</span></summary>
         <div lang="zh">
-          <p>这是一段基于源码和隔离测试的动画。示例使用一条默认引擎为 Antigravity 的工作台对话。实验表、路由分数、设备和模型响应均为模拟数据。网络部分按代码中的配置路径展示。</p>
-          <p><strong>先找对话。</strong>One Page 先请求 <code>/api/hub/fast-router/route</code>。云端按 14 天窗口取最多 48 张候选卡片，跳过暂停的对话，给部分候选补充近期对话摘要。预留预算后，云端直接调用 DeepSeek，由 <code>submit_fast_route</code> 返回去向。这里唯一候选的示例分数为 0.92，达到 0.78 的门槛，页面留出 3 秒改选或撤回。分数为 0.55 时，页面会让我自己选。</p>
-          <p><strong>再发原话。</strong>倒计时结束后，页面请求 <code>/api/hub/fast-router/dispatch</code>。<code>workspace:macbook:thr-beta</code> 定位设备和对话，<code>lab-42</code> 标识这条消息。工作台核对账号和模型，写入队列，回音记录关联同一个回执编号。这次直接命中原线程，不需要主管转交。</p>
-          <p><strong>Mac 主动领取。</strong>MacBook 通过 Tailscale 内网向 <code>/api/hub/codex-workspace/bridge</code> 发出 <code>poll</code>。领到消息后，工作台将原话放进 <code>prompt</code>，把包含 F1 表的历史消息放进 <code>context</code>。</p>
-          <p><strong>本机提交模型作业。</strong>工作台向本机 llm-router 的 <code>/native-chat/antigravity/turns</code> 提交 <code>workspace:lab-42</code>，保存返回的 <code>job_id</code>。Antigravity CLI 调用 Gemini 时，出网路径取决于应用分流配置。VPN 管理在后台检查可达性、余量、成本和延迟，独立于设备领取消息的内网连接。</p>
-          <p><strong>重启后继续查。</strong>测试中重建设备端工作进程，保留作业日志。新进程用原编号查询 <code>/turns/{job_id}</code>，整次回放只提交了一次模型作业。返回的配置、账号或模型不匹配时，设备将回执标为 <code>unknown</code>。</p>
-          <p><strong>回到原对话。</strong>设备通过 <code>result</code> 交回回复，云端把 <code>lab-42</code> 记为 <code>done</code>。当页面可见且有活跃消息时，One Page 每 5 秒查询 <code>/api/hub/one-page/echoes</code>。这次回音只显示本轮完成。打开原工作区，才看到完整结论和来源表格。</p>
+          <p><strong>上次聊过的事，接着办。</strong>One Page 先问云端该把消息送到哪里。Fast Router 让 DeepSeek 对照近期对话摘要，找到了「上海出差」。这次只命中一段对话，页面留出 3 秒让我改选或撤回，然后把消息交给原工作台。</p>
+          <p><strong>手机放进口袋，Mac mini 接手。</strong>云端先给消息一个编号 <code>trip-18</code>。Mac mini 通过 Tailscale 内网主动取件。工作台把我刚说的话和之前的会议安排一起交给本机 llm-router。示例对话用 Antigravity CLI 调用 Gemini。启用应用分流时，VPN 管理在后台为模型服务选线路。</p>
+          <p><strong>先算最晚落地时间。</strong>之前约定周五 14:00 在虹桥附近开会，落地到开会至少留两小时。所以要找从北京出发、最晚 12:00 到上海虹桥的航班。</p>
+          <p><strong>Ego Lite 负责操作网页。</strong>Agent 可以让这个浏览器打开订票页、填写城市和日期、读取列表，再点开详情看含税价。最低价 480 元的那班 12:55 才落地。剩下两班都符合要求，09:30 起飞、11:45 落地的那班含税 620 元，比早一班便宜 160 元。</p>
+          <p><strong>结果回到原对话。</strong>设备用同一个消息编号交回结果。One Page 的「回音」显示查票完成，点开「上海出差」就能看到推荐理由。买不买由我决定。</p>
+          <p>制作时用 Ego Lite 实际操作了本地示例订票页。片中用这些画面重现查票过程，Lineup 在隔离环境中回放消息流转，模型回复采用模拟数据。航班与价格均为虚构，未下单或付款。</p>
         </div>
         <div lang="en">
-          <p>This animation follows an isolated replay of a workspace thread configured for Antigravity. The scores, routing response, device and model responses are simulated. The network diagram shows the configured path.</p>
-          <p><strong>Find the thread.</strong> One Page calls <code>/api/hub/fast-router/route</code> with a 14-day window. The hub reads up to 48 cards, skips paused threads and adds recent turn summaries for selected candidates. It reserves budget and calls DeepSeek directly. The single match returned by <code>submit_fast_route</code> scores 0.92, above the 0.78 threshold. I have three seconds to change or cancel. A score of 0.55 leaves the choice to me.</p>
-          <p><strong>Send the message.</strong> The second call to <code>/api/hub/fast-router/dispatch</code> carries the text and two identifiers. <code>workspace:macbook:thr-beta</code> names the destination. <code>lab-42</code> tracks the message. The workspace verifies the account and model, queues the command and returns a receipt. This path goes directly to the existing thread.</p>
-          <p><strong>Pick up the command.</strong> The MacBook polls <code>/api/hub/codex-workspace/bridge</code> over Tailscale. The new question goes into <code>prompt</code>. An earlier message containing the F1 table goes into <code>context</code>.</p>
-          <p><strong>Run the model.</strong> The Mac submits <code>workspace:lab-42</code> to the local llm-router at <code>/native-chat/antigravity/turns</code> and saves the returned <code>job_id</code>. When configured, outbound calls from the Antigravity CLI to Gemini use the app’s VPN route. A background service checks reachability, data allowance, cost and latency.</p>
-          <p><strong>Resume after restart.</strong> In the replay, a new worker reads the local journal and checks <code>/turns/{job_id}</code>. Only one turn was submitted. A mismatched profile, account or model would leave the receipt marked <code>unknown</code>.</p>
-          <p><strong>Read the result.</strong> The Mac returns the reply through the bridge. The hub marks <code>lab-42</code> as <code>done</code>. While visible with active messages, One Page checks <code>/api/hub/one-page/echoes</code> every five seconds. Here the echo reports completion. The full answer appears alongside the table in the original thread.</p>
+          <p><strong>Find the conversation.</strong> One Page asks the cloud hub where the message belongs. Fast Router uses DeepSeek to match it to a single thread about Shanghai. I get three seconds to change the destination or cancel before the message is queued.</p>
+          <p><strong>Hand off to the Mac.</strong> The hub assigns the message ID <code>trip-18</code>. A Mac mini picks it up over Tailscale. The workspace passes my new request and the earlier meeting plans to the local llm-router. This thread uses Antigravity CLI with Gemini. When enabled, app-specific VPN rules handle outbound model traffic.</p>
+          <p><strong>Work back from the meeting.</strong> The meeting starts at 14:00 near Shanghai Hongqiao. I asked for two hours after landing, so the flight from Beijing needs to arrive by noon.</p>
+          <p><strong>Search with Ego Lite.</strong> The agent can use this browser to fill in a form, read the flights and check fares including taxes. The ¥480 flight arrives too late. Of the two that land by noon, the 09:30 flight arrives at 11:45 and costs ¥620, saving ¥160 over the earlier option.</p>
+          <p><strong>Return the result.</strong> The Mac reports the result under the same message ID. One Page shows the search is complete. I open the original conversation for the recommendation and decide whether to book.</p>
+          <p>The film uses captures from Ego Lite operating a local demo page and an isolated replay of Lineup with simulated model responses. Flights and fares are fictional. No reservation or payment was made.</p>
         </div>
       </details>
     </div>
