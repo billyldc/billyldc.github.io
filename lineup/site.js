@@ -1,0 +1,33 @@
+const root = document.documentElement;
+function updateTitle() {
+  document.title = root.lang === 'en'
+    ? 'Lineup — A personal operating system for working with AI'
+    : 'Lineup — 个人智能操作系统';
+}
+updateTitle();
+document.querySelector('#language').addEventListener('click', () => {
+  root.lang = root.lang === 'en' ? 'zh-CN' : 'en';
+  try { localStorage.setItem('site.lang', root.lang.slice(0, 2)) } catch {}
+  updateTitle();
+});
+const video = document.querySelector('video');
+const chapters = [...document.querySelectorAll('.chapters button')];
+function highlight() {
+  const current = chapters.filter(b => +b.dataset.time <= video.currentTime).pop();
+  for (const button of chapters) {
+    if (button === current) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  }
+}
+function playAt(time) {
+  video.currentTime = time;
+  video.play().catch(() => video.focus({preventScroll:true}));
+  video.scrollIntoView({block:'center'});
+}
+chapters.forEach(button => button.addEventListener('click', () => playAt(+button.dataset.time)));
+video.addEventListener('timeupdate', highlight);
+highlight();
+document.querySelector('.watch').addEventListener('click', event => {
+  event.preventDefault();
+  playAt(0);
+});

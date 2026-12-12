@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup — A personal operating system for working with AI</title>
+<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Watch a sample research project unfold in 64 seconds.">
+<meta name="author" content="Dongchen Li">
+<meta property="og:title" content="Lineup by Dongchen Li">
+<meta property="og:description" content="From the first message to a finished report. See how Lineup coordinates AI agents around a personal research project.">
+<meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg">
+<meta property="og:url" content="https://billyldc.github.io/lineup/">
+<link rel="canonical" href="https://billyldc.github.io/lineup/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script>
+  let lang = navigator.language.startsWith('zh') ? 'zh' : 'en';
+  try { lang = localStorage.getItem('site.lang') || lang } catch {}
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+</script>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><img src="mark.svg" alt="">Lineup</a>
+  <nav>
+    <a href="#film"><span lang="zh">项目演示</span><span lang="en">Walkthrough</span></a>
+    <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">Principles</span></a>
+    <a href="#about"><span lang="zh">关于</span><span lang="en">About</span></a>
+  </nav>
+  <div class="tools">
+    <button id="language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en">中文</span><span lang="zh">EN</span></button>
+    <a href="../"><span lang="zh">李东晨</span><span lang="en">Dongchen Li</span> ↗</a>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>Lineup</h1>
+      <h2 lang="zh">个人智能操作系统</h2>
+      <h2 lang="en">A personal OS for working with AI</h2>
+      <p lang="zh">从一句话开始，让多个 AI Agent 接着做。Lineup 串联对话、任务和成果，在需要你判断时，把问题和依据一起带回来。</p>
+      <p lang="en">Lineup connects conversations, tasks and results across AI agents. When a project needs your judgment, it brings you the question and the evidence behind it.</p>
+      <div class="actions">
+        <a class="watch" href="#film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">观看演示</span><span lang="en">Watch demo</span><small>1:04</small></a>
+        <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">How it works</span> <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <img class="studio" src="studio.svg" width="680" height="540" alt="">
+  </section>
+  <section id="film">
+    <div class="wrap">
+      <h2 lang="zh">从一个问题到一份报告</h2>
+      <h2 lang="en">From one question to a finished report</h2>
+      <p lang="zh">校园巴士还有多久到站？跟随一个示例项目，看看两个 Agent 如何分工，又为什么需要你中途做一次决定。</p>
+      <p lang="en">When will the campus bus arrive? Follow two agents through a sample study and see why they pause for a decision.</p>
+      <div class="theater">
+        <video controls playsinline preload="metadata" poster="poster.jpg" src="lineup.mp4" aria-label="Lineup — Campus bus project / 校园巴士示例项目">
+          <a href="lineup.mp4">Lineup · MP4</a>
+        </video>
+        <div class="chapters">
+          <button data-time="0"><time>0:00</time><span lang="zh">提出目标</span><span lang="en">Set the goal</span></button>
+          <button data-time="11"><time>0:11</time><span lang="zh">立项与拆解</span><span lang="en">Plan the work</span></button>
+          <button data-time="22"><time>0:22</time><span lang="zh">并行实验</span><span lang="en">Run in parallel</span></button>
+          <button data-time="29"><time>0:29</time><span lang="zh">决定是否补测</span><span lang="en">Expand the test?</span></button>
+          <button data-time="42"><time>0:42</time><span lang="zh">核对实验结果</span><span lang="en">Review the findings</span></button>
+          <button data-time="50"><time>0:50</time><span lang="zh">验收与留档</span><span lang="en">Sign off and revisit</span></button>
+        </div>
+      </div>
+      <div class="caption">
+        <span lang="zh">演示采用 Lineup 的 One Page 界面，项目、对话与数据均为虚构。</span>
+        <span lang="en">One Page interface with simulated conversations, project states and data.</span>
+        <a href="lineup.mp4" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+      </div>
+      <details>
+        <summary><span lang="zh">阅读演示文字版</span><span lang="en">Read the walkthrough</span></summary>
+        <div lang="zh">
+          <p>我在 One Page 输入「请建一个校园巴士预测项目。比较时刻表和回归模型的到站误差，给我一页报告。」选择交给主管统筹。主管把报告拆成固定测试班次、对比方法、检查样本和核对报告四步。</p>
+          <p>一个 Agent 比较预测值与实际到站时间，另一个核查天气。雨天班次只有 8 趟，Lineup 问我要不要扩大样本。我决定补测上个月的 32 趟雨天班次，并单独列出雨天误差。</p>
+          <p>最终样本共 240 趟，含 40 趟雨天班次。时刻表和模型的平均绝对误差分别为 4.8 和 3.1 分钟，但模型在雨天的误差仍有 5.9 分钟。我核对明细、验收报告后，对话退出进行中列表，之后可以随时回看。</p>
+        </div>
+        <div lang="en">
+          <p>I ask Lineup to open a campus bus project and compare timetable predictions with a regression model in a one-page report. I pick the manager to coordinate four steps. Fix the test set, compare methods, check the sample and verify the report.</p>
+          <p>One agent measures prediction errors while another checks the weather records. Only eight trips took place in rain. Lineup asks if I want to expand the test. I request 32 more rainy trips from the previous month and a separate error estimate for wet days.</p>
+          <p>Across 240 trips, including 40 in rain, the timetable and the model have mean absolute errors of 4.8 and 3.1 minutes. In rain the model still misses by 5.9 minutes. I check the records and accept the report. The conversation leaves the active queue and remains available for later review.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="ideas" class="wrap split">
+    <h2><span lang="zh">设计理念</span><span lang="en">How Lineup works</span></h2>
+    <div>
+      <article>
+        <h3 lang="zh">先开始工作，结构随后形成</h3><h3 lang="en">Start with a conversation</h3>
+        <p lang="zh">一个想法可以直接发给合适的 Agent。已有的工作在原对话里继续，等目标清楚了，再把对话和资料关联到项目。换设备也能接着做。</p>
+        <p lang="en">Send an idea to the agent that knows the work. Pick up an existing thread or start a new one. As the goal takes shape, link the conversation and its materials to a project you can resume across devices.</p>
+      </article>
+      <article>
+        <h3 lang="zh">让变化决定下一步</h3><h3 lang="en">Follow what changed</h3>
+        <p lang="zh">实验结果、合作者的回信，甚至一场雨，都可能改变原计划。主管跟踪相关对话，区分哪些工作还在推进、哪些在等外部结果、哪些需要你判断。</p>
+        <p lang="en">A result, a collaborator’s reply or even a rainy day can change the plan. The manager follows related threads and separates work in progress from outside dependencies and decisions that need you.</p>
+      </article>
+      <article>
+        <h3 lang="zh">把决定和依据放在一起</h3><h3 lang="en">Keep decisions close to the evidence</h3>
+        <p lang="zh">你可以给指定对话设定目标和托管上限。遇到需要确认的选择，在 One Page 查看原始记录、检查成果，再决定继续、调整或停下。</p>
+        <p lang="en">Give a specific thread a goal and a limit on how long it can run. When a decision comes back to One Page, open the original exchange and check the work before continuing, changing course or stopping.</p>
+      </article>
+    </div>
+  </section>
+  <section id="about" class="wrap split">
+    <h2><span lang="zh">项目缘起</span><span lang="en">Why I built it</span></h2>
+    <div>
+      <p lang="zh">最初，我只想把论文、文件和代码放在同一个项目里。后来，越来越多的研究工作发生在与 AI 的对话中。隔了几天再回来，如何快速想起上次为什么停下，成了一个新问题。</p>
+      <p lang="en">I started Lineup to keep papers, files and code together. As more of my research moved into AI conversations, a new question came up. How could I pick up a project days later and remember why I’d stopped?</p>
+      <p lang="zh">现在我用 Lineup 做一个长期实验。一个人能否同时推进更多有意义的事，又花更少的时间追进度？这是一个持续开发中的个人项目。</p>
+      <p lang="en">Lineup is my ongoing personal experiment. Can one person keep more meaningful projects moving while spending less time checking on them?</p>
+      <a href="../"><span lang="zh">李东晨的个人主页</span><span lang="en">Dongchen Li’s homepage</span> ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="">Lineup</a><a href="#top"><span lang="zh">回到顶部</span><span lang="en">Back to top</span> ↑</a></footer>
+</body>
+</html>

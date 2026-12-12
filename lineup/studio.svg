@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 540" fill="none" stroke="#154c3d" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.15" fill="#b9d1c6" stroke="none"/></pattern>
+ <pattern id="mesh" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 0L56 28M56 0L0 28" stroke="#beddd1" stroke-width=".85"/></pattern>
+ <g id="plus"><path d="M-5 0H5M0-5V5"/></g>
+ <g id="foot">
+  <path fill="#bedbcd" stroke="none" d="M-77 14L0-26 89 14 8 56Z"/>
+  <path fill="#9dcfb8" d="M-73-3v11l73 37 73-37V-3"/>
+  <path fill="#e2f2ea" d="M-73-3v11l73 37V34"/>
+  <path fill="#fff" d="M-73-3L0-40 73-3 0 34Z"/>
+  <path d="M-57 4l32 16m-31-6 17 9"/>
+ </g>
+ <g id="bot">
+  <ellipse cy="-7" rx="39" ry="16" fill="#b2d8c6" stroke="none"/>
+  <path fill="#b8dfcc" d="M-22-36h45v22c0 21-45 18-45 2Z"/>
+  <path fill="#fff" d="M-23-38h30V-3q-29 2-30-13Z"/>
+  <path d="M-19-12Q0 1 21-13M-12-18v6"/>
+  <rect x="-35" y="-36" width="13" height="26" rx="7" fill="#fff" transform="rotate(15 -28 -23)"/>
+  <rect x="22" y="-37" width="13" height="26" rx="7" fill="#e0f0e4" transform="rotate(-19 29 -24)"/>
+  <path fill="#c2e5d4" d="M-39-73Q-39-87-14-91L8-93Q40-91 40-69v18Q40-33 12-28L-9-26Q-39-27-39-50Z"/>
+  <rect x="-40" y="-86" width="71" height="60" rx="23" fill="#fff"/>
+  <rect x="-34" y="-73" width="58" height="36" rx="16" fill="#113d33"/>
+  <path stroke="#a9f8ca" stroke-width="5" d="M-19-58v8M6-58v8"/>
+  <path d="M0-90v-16"/><circle cy="-106" r="5" fill="#ffa653"/>
+  <rect x="33" y="-65" width="10" height="19" rx="5" fill="#faab57"/>
+ </g>
+ <g id="shaft">
+  <path d="M-105 0v16Q-105 21-95 26L-10 69Q0 74 10 69L95 26Q105 21 105 16V0" fill="#559e81"/>
+  <path d="M-105 0v16Q-105 21-95 26L-10 69Q-5 72 0 72V52" fill="#a1e4c3" stroke="none"/>
+  <path fill="#e4f7ed" d="M-98-7L-9-52Q0-56 9-52L98-7Q112 0 98 7L10 51Q0 56-10 51L-98 7Q-112 0-98-7Z"/>
+ </g>
+</defs>
+<rect x="10" y="12" width="652" height="510" fill="url(#dots)" stroke="none" opacity=".73"/>
+<g stroke="#85b3a0" stroke-width="1.4">
+ <use xlink:href="#plus" x="84" y="84"/><use xlink:href="#plus" x="588" y="60"/><use xlink:href="#plus" x="60" y="372"/><use xlink:href="#plus" x="588" y="444"/><use xlink:href="#plus" x="180" y="468"/><use xlink:href="#plus" x="348" y="36"/>
+ <path stroke-dasharray="5 6" d="M43 176l157 79M606 185l-137 68M96 434l209-106M454 351l160 81M342 500V81"/>
+</g>
+<path fill="#deeee6" stroke="none" d="M55 341L339 198 640 340 343 496Z"/>
+<path fill="#96ccb2" d="M48 306v15q0 7 11 13l267 134q15 7 29 0l266-134q11-6 11-13v-15"/>
+<path fill="#e1f3e9" d="M48 306v15q0 7 11 13l267 134q7 3 14 3v-18Z"/>
+<path id="plate" fill="#eef9f2" d="M59 291L326 157q14-7 29 0l266 134q23 12 0 24L355 449q-15 7-29 0L59 315q-23-12 0-24Z"/>
+<use xlink:href="#plate" fill="url(#mesh)" style="fill:url(#mesh)" opacity=".22"/>
+<path d="M63 303l277-139 278 139-278 139Z" fill="url(#mesh)" stroke="#a2c6b3" stroke-width="1"/>
+<path d="M91 339l42 21m5 2 8 4m410-14 41-20m-29 23 16-8"/>
+<g stroke-width="3.2" stroke="#338c67">
+ <path d="M341 298l-60-30-72 36-38-19m222 25 34-17 36 18 53-26M341 300l59 30-60 30v46M341 301l-64 32-38-19m191-70-41 21"/>
+ <path d="M281 283l-33 17m198 23-30 15m-108 14-20-10" stroke-width="1.4"/>
+ <circle cx="277" cy="333" r="5" fill="#ffb459"/><circle cx="400" cy="330" r="5" fill="#ffb459"/>
+</g>
+<!-- Paper and plot windows -->
+<g transform="matrix(1 .5 0 1 125 61)">
+ <rect x="6" y="-6" width="153" height="119" rx="10" fill="#a2d6bf"/>
+ <rect width="153" height="119" rx="10" fill="white"/>
+ <path d="M1 24h151"/>
+ <g fill="#3d926f" stroke="none"><circle cx="13" cy="12" r="3"/><circle cx="23" cy="12" r="3"/><circle cx="33" cy="12" r="3"/></g>
+ <path d="M16 47h121M16 69h121M16 92h121" stroke="#d3e3db"/>
+ <path d="M16 102V88l29-24 24 8 23-31 20 5 25-12v68Z" fill="#cdf3db" stroke="none"/>
+ <path d="M16 88l29-24 24 8 23-31 20 5 25-12" stroke-width="3"/>
+ <circle cx="92" cy="41" r="4.5" fill="#ffa046"/>
+</g>
+<g transform="matrix(1 -.5 0 1 427 117)">
+ <rect x="-6" y="-6" width="117" height="142" rx="9" fill="#a6d8c0"/>
+ <rect width="117" height="142" rx="9" fill="#fff"/>
+ <rect x="14" y="18" width="61" height="8" fill="#165c41" rx="3"/>
+ <path d="M44 52h55m-55 30h55m-55 30h40" stroke="#78ae95" stroke-width="4"/>
+ <rect x="14" y="43" width="17" height="17" rx="4" fill="#aff0c7"/><rect x="14" y="73" width="17" height="17" rx="4" fill="#aff0c7"/><rect x="14" y="103" width="17" height="17" rx="4" fill="#ffbd73"/>
+ <path d="M18 51l4 4 7-9m-11 35 4 4 7-9"/>
+</g>
+<g transform="translate(340 266)">
+ <use xlink:href="#shaft" y="15"/><use xlink:href="#shaft" y="-10"/>
+ <use xlink:href="#shaft" y="-34"/>
+ <path fill="#14583e" d="M-98-41L-9-86Q0-90 9-86L98-41Q112-34 98-27L10 17Q0 22-10 17L-98-27Q-112-34-98-41Z"/>
+ <g transform="matrix(1.18 .59 -1.18 .59 -2 -69)" stroke="none" fill="white"><path d="M1 52l8-32h13l-8 32zm18 0 10-40h13L32 52zm18 0L49 4h13L50 52z"/></g>
+ <g fill="#baf7c8" stroke="none"><circle cx="62" cy="-2" r="3"/><circle cx="73" cy="-7" r="3"/><circle cx="84" cy="-13" r="3"/></g>
+</g>
+<use xlink:href="#foot" x="153" y="293"/><use xlink:href="#bot" transform="translate(153 293) scale(-1 1)"/>
+<use xlink:href="#foot" x="526" y="293"/><use xlink:href="#bot" transform="translate(526 293)"/>
+<use xlink:href="#foot" x="340" y="404"/><use xlink:href="#bot" transform="translate(340 404) scale(.94)"/>
+<g transform="translate(300 77)">
+ <path d="M0 12Q0 0 12 0H68Q80 0 80 12V37Q80 49 68 49H42L26 61V49H12Q0 49 0 37Z" fill="#ffb261"/>
+ <g fill="#163f31" stroke="none"><circle cx="22" cy="25" r="4"/><circle cx="40" cy="25" r="4"/><circle cx="58" cy="25" r="4"/></g>
+</g>
+</svg>
