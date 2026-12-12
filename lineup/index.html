@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineup — A personal operating system for working with AI</title>
-<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Follow a single One Page request through routing, background work and a scheduled follow-up.">
+<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Watch one request move across devices and see three projects work together.">
 <meta name="author" content="Dongchen Li">
 <meta property="og:title" content="Lineup by Dongchen Li">
-<meta property="og:description" content="One message, an agent on a laptop and a Kaggle run that finishes long after the conversation ends.">
-<meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg?v=2">
+<meta property="og:description" content="See how Lineup coordinates agents across a Kaggle experiment, a paper review and a lab meeting.">
+<meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg?v=3">
 <meta property="og:url" content="https://billyldc.github.io/lineup/">
 <link rel="canonical" href="https://billyldc.github.io/lineup/">
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
@@ -17,14 +17,14 @@
   try { lang = localStorage.getItem('site.lang') || lang } catch {}
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 </script>
-<link rel="stylesheet" href="site.css?v=2">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=3">
+<script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
 <header class="wrap">
   <a class="brand" href="#top">lineup<span>.</span></a>
   <nav>
-    <a href="#film"><span lang="zh">项目演示</span><span lang="en">Walkthrough</span></a>
+    <a href="#film"><span lang="zh">项目演示</span><span lang="en">Demos</span></a>
     <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">Principles</span></a>
     <a href="#about"><span lang="zh">关于</span><span lang="en">About</span></a>
   </nav>
@@ -39,29 +39,29 @@
       <h1>lineup<span>.</span></h1>
       <h2 lang="zh">个人智能操作系统</h2>
       <h2 lang="en">A personal OS for working with AI</h2>
-      <p lang="zh">在 One Page 留下一句话。Lineup 找到熟悉这件事的 Agent，让它在原来的设备和对话里接着做，再把结果带回来。</p>
-      <p lang="en">Leave a message in One Page. Lineup finds the agent that knows the work, picks up the original thread on the right device and brings the result back to you.</p>
+      <p lang="zh">在 One Page 留下一句话。Lineup 找到各个项目的 Agent，让它们在不同设备上并行工作，需要协作时再把结果交给彼此。</p>
+      <p lang="en">Send one message in One Page. Lineup finds the agents working on your projects, keeps them moving in parallel across devices and passes results between them.</p>
       <div class="actions">
-        <a class="watch" href="#film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">观看演示</span><span lang="en">Watch demo</span><small>1:04</small></a>
-        <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">How it works</span> <span aria-hidden="true">↓</span></a>
+        <a class="watch" href="#film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">单个项目</span><span lang="en">One project</span><small>1:04</small></a>
+        <a class="watch" href="#parallel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">多项目协作</span><span lang="en">In parallel</span><small>1:12</small></a>
       </div>
     </div>
     <img class="studio" src="studio.svg?v=2" width="680" height="540" alt="">
   </section>
-  <section id="film">
+  <section id="film" class="demo">
     <div class="wrap">
-      <h2 lang="zh">一句话在 Lineup 里走了多远？</h2>
-      <h2 lang="en">Where does one message go?</h2>
+      <h2 lang="zh">一条请求如何完成？</h2>
+      <h2 lang="en">From one request to a result</h2>
       <p lang="zh">「比赛出分了和上版比比。」我说完就走了。等 Agent 结束这一轮，Kaggle 还在排队。谁会记得回来再查一次？</p>
       <p lang="en">“Compare the score with the last version.” I close the window. The agent finishes its turn, but Kaggle still has the run in a queue. Who remembers to check again?</p>
       <div class="theater">
-        <video controls playsinline preload="metadata" poster="poster.jpg?v=kaggle" src="lineup.mp4?v=kaggle" aria-label="Lineup — Kaggle workflow / Kaggle 工作流演示">
-          <a href="lineup.mp4?v=kaggle">Lineup · MP4</a>
+        <video controls playsinline preload="metadata" poster="poster.jpg?v=kaggle3" src="lineup.mp4?v=kaggle3" aria-label="Lineup — Kaggle workflow / Kaggle 工作流演示">
+          <a href="lineup.mp4?v=kaggle3">Lineup · MP4</a>
         </video>
         <div class="chapters">
-          <button data-time="0"><time>0:00</time><span lang="zh">一句话发给 One Page</span><span lang="en">Send a message</span></button>
-          <button data-time="5"><time>0:05</time><span lang="zh">自动分流与主管派发</span><span lang="en">Route to the manager</span></button>
-          <button data-time="14"><time>0:14</time><span lang="zh">工作台与网络连接</span><span lang="en">Connect the agent</span></button>
+          <button data-time="0"><time>0:00</time><span lang="zh">发给 One Page</span><span lang="en">Send a message</span></button>
+          <button data-time="5"><time>0:05</time><span lang="zh">主管派发</span><span lang="en">Route to the manager</span></button>
+          <button data-time="14"><time>0:14</time><span lang="zh">工作台与网络</span><span lang="en">Connect the agent</span></button>
           <button data-time="25"><time>0:25</time><span lang="zh">评测仍在排队</span><span lang="en">Still in the queue</span></button>
           <button data-time="35"><time>0:35</time><span lang="zh">主管预约复查</span><span lang="en">Schedule a follow-up</span></button>
           <button data-time="47"><time>0:47</time><span lang="zh">结果回到原对话</span><span lang="en">Bring the result back</span></button>
@@ -70,7 +70,7 @@
       <div class="caption">
         <span lang="zh">根据真实托管流程改编。界面使用示例数据，消息、分数与时间均为模拟。</span>
         <span lang="en">Adapted from a real workflow with simulated messages, scores and timing.</span>
-        <a href="lineup.mp4?v=kaggle" download="lineup.mp4"><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+        <a href="lineup.mp4?v=kaggle3" download="lineup.mp4"><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
       </div>
       <details>
         <summary><span lang="zh">阅读演示文字版</span><span lang="en">Read the walkthrough</span></summary>
@@ -83,6 +83,45 @@
           <p>I ask One Page to coordinate tonight’s experiments and compare the competition score with the previous version. The router selects the manager and gives me three seconds to undo. The manager finds the Kaggle thread I already delegated and asks its agent to check.</p>
           <p>The CLI workspace delivers the request to Antigravity on a MacBook, keeping the working directory and conversation history. Lineup handles network routing for the app. The agent checks run B in the background and ends its turn with a queue status.</p>
           <p>The remote run won’t report back on its own. Under the existing Autopilot grant, the manager schedules a check for 21:15. The same agent retrieves the score without resubmitting. B scored 0.76, up 0.04 from A. The agent saves the comparison and its reply appears in One Page.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="parallel" class="demo">
+    <div class="wrap">
+      <h2 lang="zh">三个项目怎样同时推进？</h2>
+      <h2 lang="en">Three projects, one lab meeting</h2>
+      <p lang="zh">同一个晚上，Kaggle 在等分，论文还在复核，组会讲稿已经动笔。沿着三条时间线，看主管如何把两份结果先后交给写讲稿的 Agent。</p>
+      <p lang="en">While Kaggle is scoring the run, one agent checks a paper and another drafts my meeting notes. Follow all three timelines as the manager hands off each result when it’s ready.</p>
+      <div class="theater">
+        <video controls playsinline preload="none" poster="parallel.jpg" src="parallel.mp4" aria-label="Lineup — Three projects in parallel / 多项目协作演示">
+          <a href="parallel.mp4">Lineup · MP4</a>
+        </video>
+        <div class="chapters">
+          <button data-time="0"><time>0:00</time><span lang="zh">组会请求</span><span lang="en">The meeting brief</span></button>
+          <button data-time="10"><time>0:10</time><span lang="zh">跨设备执行</span><span lang="en">Across devices</span></button>
+          <button data-time="22"><time>0:22</time><span lang="zh">等待与并行</span><span lang="en">Work during the wait</span></button>
+          <button data-time="33"><time>0:33</time><span lang="zh">交接论文结论</span><span lang="en">Pass on a finding</span></button>
+          <button data-time="45"><time>0:45</time><span lang="zh">复查比赛成绩</span><span lang="en">Retrieve the score</span></button>
+          <button data-time="57"><time>0:57</time><span lang="zh">保存两页讲稿</span><span lang="en">Save the draft</span></button>
+        </div>
+      </div>
+      <div class="caption">
+        <span lang="zh">模拟协作场景。实色表示 Agent 在工作，斜纹表示等待，连线表示交接。</span>
+        <span lang="en">Simulation. Solid bars show work, stripes show waits and lines show handoffs.</span>
+        <a href="parallel.mp4" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+      </div>
+      <details>
+        <summary><span lang="zh">阅读演示文字版</span><span lang="en">Read the walkthrough</span></summary>
+        <div lang="zh">
+          <p>我让主管把比赛和论文的最新进展放进组会讲稿，先别发。主管找到三个已授权的项目对话。CLI 工作台让 MacBook 上的比赛 Agent、Mac mini 上的论文和组会 Agent 分别沿用原目录与历史。网络路由为各个应用选择可用线路。</p>
+          <p>Kaggle 还在排队。比赛 Agent 结束本轮，主管通过 Autopilot 预约复查。与此同时，论文 Agent 在核对引理条件，组会 Agent 已经写好两页提纲。</p>
+          <p>主管先把「样本须相互独立」交给组会 Agent。到点后，比赛 Agent 在原对话复查，确认 B 版得分从 0.72 提高到 0.76。主管把对比结果交给组会 Agent，在同一份讲稿里补上第二页。三个项目分别保留回复，草稿没有对外发送。</p>
+        </div>
+        <div lang="en">
+          <p>I ask the manager to prepare lab meeting notes from the competition and paper projects, without sending them. It finds three authorized threads. The CLI workspace reconnects the competition agent on a MacBook and two Codex threads on a Mac mini. Each keeps its directory and history. Network routing selects a working connection for each app.</p>
+          <p>The competition agent reports a queue status and ends its turn. Autopilot schedules a check. Meanwhile, the paper agent verifies a lemma and the meeting agent drafts two pages.</p>
+          <p>The manager passes along the condition that samples must be independent. Later the same competition thread retrieves the result. Version B scored 0.76 against 0.72 for A. The manager sends the comparison to the meeting agent, which updates the same draft. All three replies stay with their projects. The draft remains unsent.</p>
         </div>
       </details>
     </div>

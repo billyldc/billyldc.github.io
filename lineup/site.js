@@ -10,24 +10,32 @@ document.querySelector('#language').addEventListener('click', () => {
   try { localStorage.setItem('site.lang', root.lang.slice(0, 2)) } catch {}
   updateTitle();
 });
-const video = document.querySelector('video');
-const chapters = [...document.querySelectorAll('.chapters button')];
-function highlight() {
-  const current = chapters.filter(b => +b.dataset.time <= video.currentTime).pop();
-  for (const button of chapters) {
-    if (button === current) button.setAttribute('aria-current', 'step');
-    else button.removeAttribute('aria-current');
+const videos = [...document.querySelectorAll('.demo video')];
+for (const video of videos) {
+  const section = video.closest('section');
+  const chapters = [...section.querySelectorAll('.chapters button')];
+  const link = document.querySelector('.watch[href="#' + section.id + '"]');
+
+  function highlight() {
+    const current = chapters.filter(b => +b.dataset.time <= video.currentTime).pop();
+    for (const button of chapters) {
+      if (button === current) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    }
   }
+  function playAt(time) {
+    video.currentTime = time;
+    video.play().catch(() => video.focus({preventScroll:true}));
+    video.scrollIntoView({block:'center'});
+  }
+  video.addEventListener('play', () => {
+    for (const other of videos) if (other !== video) other.pause();
+  });
+  video.addEventListener('timeupdate', highlight);
+  highlight();
+  chapters.forEach(button => button.addEventListener('click', () => playAt(+button.dataset.time)));
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    playAt(0);
+  });
 }
-function playAt(time) {
-  video.currentTime = time;
-  video.play().catch(() => video.focus({preventScroll:true}));
-  video.scrollIntoView({block:'center'});
-}
-chapters.forEach(button => button.addEventListener('click', () => playAt(+button.dataset.time)));
-video.addEventListener('timeupdate', highlight);
-highlight();
-document.querySelector('.watch').addEventListener('click', event => {
-  event.preventDefault();
-  playAt(0);
-});
