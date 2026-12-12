@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineup — A personal operating system for working with AI</title>
-<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Watch one request move across devices and see three projects work together.">
+<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Three short films show how Lineup coordinates agents, connects devices and routes model requests.">
 <meta name="author" content="Dongchen Li">
 <meta property="og:title" content="Lineup by Dongchen Li">
-<meta property="og:description" content="See how Lineup coordinates agents across a Kaggle experiment, a paper review and a lab meeting.">
+<meta property="og:description" content="Follow one request, watch three projects run in parallel and explore the architecture behind them.">
 <meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg?v=3">
 <meta property="og:url" content="https://billyldc.github.io/lineup/">
 <link rel="canonical" href="https://billyldc.github.io/lineup/">
@@ -17,7 +17,7 @@
   try { lang = localStorage.getItem('site.lang') || lang } catch {}
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 </script>
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
@@ -44,6 +44,7 @@
       <div class="actions">
         <a class="watch" href="#film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">单个项目</span><span lang="en">One project</span><small>1:04</small></a>
         <a class="watch" href="#parallel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">多项目协作</span><span lang="en">In parallel</span><small>1:12</small></a>
+        <a class="watch" href="#architecture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">底层架构</span><span lang="en">Architecture</span><small>1:36</small></a>
       </div>
     </div>
     <img class="studio" src="studio.svg?v=2" width="680" height="540" alt="">
@@ -122,6 +123,48 @@
           <p>I ask the manager to prepare lab meeting notes from the competition and paper projects, without sending them. It finds three authorized threads. The CLI workspace reconnects the competition agent on a MacBook and two Codex threads on a Mac mini. Each keeps its directory and history. Network routing selects a working connection for each app.</p>
           <p>The competition agent reports a queue status and ends its turn. Autopilot schedules a check. Meanwhile, the paper agent verifies a lemma and the meeting agent drafts two pages.</p>
           <p>The manager passes along the condition that samples must be independent. Later the same competition thread retrieves the result. Version B scored 0.76 against 0.72 for A. The manager sends the comparison to the meeting agent, which updates the same draft. All three replies stay with their projects. The draft remains unsent.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="architecture" class="demo">
+    <div class="wrap">
+      <h2 lang="zh">Lineup 的底层架构</h2>
+      <h2 lang="en">Inside Lineup</h2>
+      <p lang="zh">从 One Page 到云端主管，再到两台 Mac。展开同一张架构图，看看应用怎样选网络线路、llm-router 如何接入模型，以及 Agent 通过哪些接口读资料、派工作、带回结果。</p>
+      <p lang="en">Follow One Page, the cloud hub and two Macs on a single map. See how apps get a network route, how llm-router serves model requests and how agents read context, dispatch work and return results.</p>
+      <div class="theater">
+        <video controls playsinline preload="none" poster="architecture.jpg" src="architecture.mp4" aria-label="Lineup architecture / Lineup 底层架构">
+          <a href="architecture.mp4">Lineup · MP4</a>
+        </video>
+        <div class="chapters">
+          <button data-time="0"><time>0:00</time><span lang="zh">三端全景</span><span lang="en">System map</span></button>
+          <button data-time="12"><time>0:12</time><span lang="zh">网络与 VPN</span><span lang="en">Network &amp; VPN</span></button>
+          <button data-time="30"><time>0:30</time><span lang="zh">模型路由</span><span lang="en">llm-router</span></button>
+          <button data-time="48"><time>0:48</time><span lang="zh">工具与审批</span><span lang="en">Tools &amp; approvals</span></button>
+          <button data-time="66"><time>1:06</time><span lang="zh">记忆与状态</span><span lang="en">Memory &amp; state</span></button>
+          <button data-time="84"><time>1:24</time><span lang="zh">讲稿如何回传</span><span lang="en">Trace the draft</span></button>
+        </div>
+      </div>
+      <div class="caption">
+        <a href="architecture.jpg" target="_blank" rel="noopener"><span lang="zh">查看高清架构图</span><span lang="en">Open the system map</span> ↗</a>
+        <a href="architecture.mp4" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+      </div>
+      <details>
+        <summary><span lang="zh">阅读架构说明</span><span lang="en">Read the architecture notes</span></summary>
+        <div lang="zh">
+          <p>我在 One Page 查看项目和提出请求。主管在腾讯云统筹工作，正式看板的变更统一由云端写入。Mac mini 常驻运行专职 Agent 和脚本，MacBook 承接依赖本机文件、桌面和开发环境的工作。两台 Mac 都可以通过 CLI 工作台接续对话。</p>
+          <p><strong>网络与 VPN</strong>　Tailscale 连接云端和个人设备。应用访问外部服务时，网络路由先检查候选线路能否访问目标，再结合 VPN 套餐余量、线路成本和延迟选择。片中的线路和额度均为示例。</p>
+          <p><strong>模型服务</strong>　接入 llm-router 的应用可以通过 HTTP 或 MCP 使用本机模型服务。固定模型接口在调用失败时保留错误。Lineup 汇总各设备上报的账号、剩余额度和连接状态。原生客户端也有独立的调用路径。</p>
+          <p><strong>工具接口</strong>　主管用 <code>hub_read</code> 查上下文，用 <code>dispatch_codex</code> 派发到指定设备和对话。工作台分别记录投递、接收和回复。<code>propose_mail_action</code> 可以生成邮件草稿，正式发送仍由本人批准。</p>
+          <p><strong>记忆与状态</strong>　L0–L3 索引把消息、时间片段、摘要和对话卡片关联起来，主管按活跃程度调整关注频率。回到组会讲稿的例子，设备完成修订后把回复带回 One Page。云端在更新看板进度前核对权限、依据和版本，另行记录保存回执。</p>
+        </div>
+        <div lang="en">
+          <p>One Page is where I make requests and check progress. The manager coordinates work in Tencent Cloud, where the hub records board changes. A Mac mini hosts always-on agents and scripts. A MacBook handles local files, desktop apps and development. The CLI workspace can resume threads on either Mac.</p>
+          <p><strong>Network and VPN.</strong> Tailscale connects the cloud and my devices. For outbound traffic, the network router checks whether a route works for the app, then weighs remaining data, cost and latency. The routes and quotas in the film are illustrative.</p>
+          <p><strong>Model service.</strong> Apps can use HTTP or MCP to access their local llm-router. Pinned calls return an error if the selected model fails. Lineup collects account, quota and connectivity snapshots across devices. Native clients can also have their own model connections.</p>
+          <p><strong>Agent tools.</strong> The manager uses <code>hub_read</code> to look up context and <code>dispatch_codex</code> to send work to a device and thread. Dispatch, receipt and reply are tracked separately. The <code>propose_mail_action</code> tool can draft a message. Sending it requires my approval.</p>
+          <p><strong>Memory and state.</strong> The L0–L3 index links messages, time segments, summaries and thread cards. The manager checks active threads more often. In the lab meeting example the device returns its reply to One Page. The hub checks permission, evidence and version before updating board progress and recording a separate save receipt.</p>
         </div>
       </details>
     </div>

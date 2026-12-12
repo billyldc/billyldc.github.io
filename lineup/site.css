@@ -30,14 +30,14 @@ h2:lang(zh){letter-spacing:-.012em}
 p{font-size:18px;color:var(--muted);line-height:1.68}
 p:lang(zh){line-height:1.86}
 .hero p{max-width:460px}
-.actions{margin-top:35px;gap:14px;font-size:16px;font-weight:600}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:490px;margin-top:35px;gap:10px;font-size:16px;font-weight:600}
 .watch + .watch{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1px #92b6a3}
 .watch + .watch:hover{background:var(--wash)}
 .watch + .watch small{color:var(--green)}
-.watch{border-radius:12px;background:var(--green);color:white;gap:10px;padding:14px 18px}
+.watch{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:5px;border-radius:12px;background:var(--green);color:white;padding:10px 4px 8px}
 .watch:hover{background:var(--ink);color:white}
 .watch svg{width:18px;fill:currentColor}
-.watch small{font-size:14px;font-weight:400;color:#c0e6d2;font-variant-numeric:tabular-nums}
+.watch small{grid-column:1/-1;text-align:center;font-size:14px;font-weight:400;color:#c0e6d2;font-variant-numeric:tabular-nums}
 .studio{width:110%;margin-left:-3%;height:auto}
 .demo{padding:78px 0 62px;background:var(--wash)}
 .demo+.demo{padding-top:0}
@@ -63,7 +63,7 @@ article+article{border-top:1px solid var(--line);padding-top:32px;margin-top:32p
 footer{padding:30px 0;font-size:15px}
 @media(max-width:1100px){
  .wrap{width:90%}
- .actions{gap:18px}
+ .actions{gap:8px;font-size:15px}
  .theater{grid-template-columns:minmax(0,1fr) 30%;gap:3%}
  .chapters button{padding:9px 10px;font-size:16px;gap:13px}
  .hero{grid-template-columns:49% 51%}
@@ -78,7 +78,7 @@ footer{padding:30px 0;font-size:15px}
  .split h2{margin-bottom:36px}
  .hero{display:flex;flex-direction:column;padding:54px 0 40px;text-align:center}
  .hero h2,.hero p{margin-inline:auto}
- .actions{justify-content:center}
+ .actions{margin-inline:auto}
  .studio{margin:22px 0 0;width:min(100%,540px)}
  .split,.demo{padding:55px 0}
 }
@@ -92,8 +92,8 @@ footer{padding:30px 0;font-size:15px}
  h1{font-size:clamp(74px,21vw,99px)}
  .hero h2{font-size:27px;margin:17px auto 14px}
  p,.hero p{font-size:16px}
- .actions{font-size:15px;gap:10px;margin-top:25px;flex-wrap:wrap}
- .watch{padding:12px 10px;gap:6px}
+ .actions{font-size:15px;gap:8px;margin-top:25px}
+ .watch{padding:9px 1px;column-gap:4px}
  .studio{width:108%;margin-top:18px}
  .split,.demo{padding:42px 0}
  h2,.split h2{font-size:30px}
@@ -107,8 +107,14 @@ footer{padding:30px 0;font-size:15px}
 }
 @media(max-width:395px){
  .actions{gap:8px;font-size:14px}
- .watch{padding:12px 8px;gap:4px}
+ .watch{padding:9px 1px;column-gap:3px}
  .watch svg{width:14px}
  .watch small{font-size:12px}
+}
+@media(max-width:460px){
+ .watch{grid-template-columns:auto auto;column-gap:4px}
+ .watch span{grid-row:1;grid-column:1/-1}
+ .watch svg{grid-row:2;width:13px;justify-self:end}
+ .watch small{grid-row:2;grid-column:2;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
