@@ -10,8 +10,10 @@ a:hover,button:hover{color:#18724f}
 header,footer,nav,.tools,.brand,.actions,.watch,#language,.caption{display:flex;align-items:center}
 header,footer,.caption{justify-content:space-between}
 header{height:90px;font-size:16px;font-weight:500}
-.brand{gap:9px;font-size:26px;font-weight:700;letter-spacing:-1.2px}
-.brand img{width:33px}
+.brand,h1{font-family:system-ui,-apple-system,sans-serif;color:#242d3c;font-weight:800}
+.brand{font-size:25.2px;line-height:1.2}
+.brand span,h1 span{color:#5366d9}
+
 nav{gap:36px;margin-left:7%}
 nav a,.tools a,#language{padding-block:10px}
 .tools{gap:22px}
@@ -20,7 +22,7 @@ nav a,.tools a,#language{padding-block:10px}
 #language{gap:7px}
 #language svg{width:20px;stroke:currentColor;fill:none;stroke-width:1.55}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:44px 0 76px}
-h1{font-size:clamp(90px,9.1vw,135px);line-height:1;letter-spacing:-.046em;margin-left:-.065em}
+h1{font-size:clamp(90px,9.1vw,135px);line-height:1;letter-spacing:-.035em;margin-left:-.065em}
 h2{font-size:clamp(33px,3.1vw,48px);line-height:1.15;letter-spacing:-.032em;text-wrap:balance}
 h2:lang(zh){letter-spacing:-.012em}
 .hero h2{font-size:clamp(29px,2.65vw,39px);margin:24px 0 17px;font-weight:550;max-width:465px}
@@ -80,8 +82,8 @@ footer{padding:30px 0;font-size:15px}
  header{height:69px;font-size:14px}
  .tools{gap:12px}
  .tools a{padding-left:12px}
- .brand{font-size:22px;gap:5px}
- .brand img{width:26px}
+ .brand{font-size:22px}
+
  .hero{padding:34px 0 19px}
  h1{font-size:clamp(74px,21vw,99px)}
  .hero h2{font-size:27px;margin:17px auto 14px}

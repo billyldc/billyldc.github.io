@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineup — A personal operating system for working with AI</title>
-<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Watch a sample research project unfold in 64 seconds.">
+<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Follow a single One Page request through routing, background work and a scheduled follow-up.">
 <meta name="author" content="Dongchen Li">
 <meta property="og:title" content="Lineup by Dongchen Li">
-<meta property="og:description" content="From the first message to a finished report. See how Lineup coordinates AI agents around a personal research project.">
-<meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg">
+<meta property="og:description" content="One message, an agent on a laptop and a Kaggle run that finishes long after the conversation ends.">
+<meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg?v=2">
 <meta property="og:url" content="https://billyldc.github.io/lineup/">
 <link rel="canonical" href="https://billyldc.github.io/lineup/">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <script>
   let lang = navigator.language.startsWith('zh') ? 'zh' : 'en';
   try { lang = localStorage.getItem('site.lang') || lang } catch {}
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 </script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 <script defer src="site.js"></script>
 </head>
 <body id="top">
 <header class="wrap">
-  <a class="brand" href="#top"><img src="mark.svg" alt="">Lineup</a>
+  <a class="brand" href="#top">lineup<span>.</span></a>
   <nav>
     <a href="#film"><span lang="zh">项目演示</span><span lang="en">Walkthrough</span></a>
     <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">Principles</span></a>
@@ -36,53 +36,53 @@
 <main>
   <section class="hero wrap">
     <div>
-      <h1>Lineup</h1>
+      <h1>lineup<span>.</span></h1>
       <h2 lang="zh">个人智能操作系统</h2>
       <h2 lang="en">A personal OS for working with AI</h2>
-      <p lang="zh">从一句话开始，让多个 AI Agent 接着做。Lineup 串联对话、任务和成果，在需要你判断时，把问题和依据一起带回来。</p>
-      <p lang="en">Lineup connects conversations, tasks and results across AI agents. When a project needs your judgment, it brings you the question and the evidence behind it.</p>
+      <p lang="zh">在 One Page 留下一句话。Lineup 找到熟悉这件事的 Agent，让它在原来的设备和对话里接着做，再把结果带回来。</p>
+      <p lang="en">Leave a message in One Page. Lineup finds the agent that knows the work, picks up the original thread on the right device and brings the result back to you.</p>
       <div class="actions">
         <a class="watch" href="#film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">观看演示</span><span lang="en">Watch demo</span><small>1:04</small></a>
         <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">How it works</span> <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <img class="studio" src="studio.svg" width="680" height="540" alt="">
+    <img class="studio" src="studio.svg?v=2" width="680" height="540" alt="">
   </section>
   <section id="film">
     <div class="wrap">
-      <h2 lang="zh">从一个问题到一份报告</h2>
-      <h2 lang="en">From one question to a finished report</h2>
-      <p lang="zh">校园巴士还有多久到站？跟随一个示例项目，看看两个 Agent 如何分工，又为什么需要你中途做一次决定。</p>
-      <p lang="en">When will the campus bus arrive? Follow two agents through a sample study and see why they pause for a decision.</p>
+      <h2 lang="zh">一句话在 Lineup 里走了多远？</h2>
+      <h2 lang="en">Where does one message go?</h2>
+      <p lang="zh">「比赛出分了和上版比比。」我说完就走了。等 Agent 结束这一轮，Kaggle 还在排队。谁会记得回来再查一次？</p>
+      <p lang="en">“Compare the score with the last version.” I close the window. The agent finishes its turn, but Kaggle still has the run in a queue. Who remembers to check again?</p>
       <div class="theater">
-        <video controls playsinline preload="metadata" poster="poster.jpg" src="lineup.mp4" aria-label="Lineup — Campus bus project / 校园巴士示例项目">
-          <a href="lineup.mp4">Lineup · MP4</a>
+        <video controls playsinline preload="metadata" poster="poster.jpg?v=kaggle" src="lineup.mp4?v=kaggle" aria-label="Lineup — Kaggle workflow / Kaggle 工作流演示">
+          <a href="lineup.mp4?v=kaggle">Lineup · MP4</a>
         </video>
         <div class="chapters">
-          <button data-time="0"><time>0:00</time><span lang="zh">提出目标</span><span lang="en">Set the goal</span></button>
-          <button data-time="11"><time>0:11</time><span lang="zh">立项与拆解</span><span lang="en">Plan the work</span></button>
-          <button data-time="22"><time>0:22</time><span lang="zh">并行实验</span><span lang="en">Run in parallel</span></button>
-          <button data-time="29"><time>0:29</time><span lang="zh">决定是否补测</span><span lang="en">Expand the test?</span></button>
-          <button data-time="42"><time>0:42</time><span lang="zh">核对实验结果</span><span lang="en">Review the findings</span></button>
-          <button data-time="50"><time>0:50</time><span lang="zh">验收与留档</span><span lang="en">Sign off and revisit</span></button>
+          <button data-time="0"><time>0:00</time><span lang="zh">一句话发给 One Page</span><span lang="en">Send a message</span></button>
+          <button data-time="5"><time>0:05</time><span lang="zh">自动分流与主管派发</span><span lang="en">Route to the manager</span></button>
+          <button data-time="14"><time>0:14</time><span lang="zh">工作台与网络连接</span><span lang="en">Connect the agent</span></button>
+          <button data-time="25"><time>0:25</time><span lang="zh">评测仍在排队</span><span lang="en">Still in the queue</span></button>
+          <button data-time="35"><time>0:35</time><span lang="zh">主管预约复查</span><span lang="en">Schedule a follow-up</span></button>
+          <button data-time="47"><time>0:47</time><span lang="zh">结果回到原对话</span><span lang="en">Bring the result back</span></button>
         </div>
       </div>
       <div class="caption">
-        <span lang="zh">演示采用 Lineup 的 One Page 界面，项目、对话与数据均为虚构。</span>
-        <span lang="en">One Page interface with simulated conversations, project states and data.</span>
-        <a href="lineup.mp4" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+        <span lang="zh">根据真实托管流程改编。界面使用示例数据，消息、分数与时间均为模拟。</span>
+        <span lang="en">Adapted from a real workflow with simulated messages, scores and timing.</span>
+        <a href="lineup.mp4?v=kaggle" download="lineup.mp4"><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
       </div>
       <details>
         <summary><span lang="zh">阅读演示文字版</span><span lang="en">Read the walkthrough</span></summary>
         <div lang="zh">
-          <p>我在 One Page 输入「请建一个校园巴士预测项目。比较时刻表和回归模型的到站误差，给我一页报告。」选择交给主管统筹。主管把报告拆成固定测试班次、对比方法、检查样本和核对报告四步。</p>
-          <p>一个 Agent 比较预测值与实际到站时间，另一个核查天气。雨天班次只有 8 趟，Lineup 问我要不要扩大样本。我决定补测上个月的 32 趟雨天班次，并单独列出雨天误差。</p>
-          <p>最终样本共 240 趟，含 40 趟雨天班次。时刻表和模型的平均绝对误差分别为 4.8 和 3.1 分钟，但模型在雨天的误差仍有 5.9 分钟。我核对明细、验收报告后，对话退出进行中列表，之后可以随时回看。</p>
+          <p>我在 One Page 输入「统筹下今晚的实验，比赛出分了和上版比比。」分流器判断这次需要主管统筹，留下三秒撤回时间。主管找到已开启托管的 Kaggle 对话，把查询交给原来的比赛 Agent。</p>
+          <p>CLI 工作台把请求送到 MacBook 上的 Antigravity，继续使用同一个目录和对话历史。Lineup 根据应用选择可用的网络线路。Agent 在后台查到 B 版还在排队，带着这个状态结束本轮。</p>
+          <p>评测完成后不会主动回传。主管在已有托管权限内预约 21:15 复查，到点后让原 Agent 再查同一次评测。这次 B 版得分 0.76，比 A 版高 0.04。Agent 保存对比表，工作台把回复带回 One Page。复查沿用原记录，没有重复提交评测。</p>
         </div>
         <div lang="en">
-          <p>I ask Lineup to open a campus bus project and compare timetable predictions with a regression model in a one-page report. I pick the manager to coordinate four steps. Fix the test set, compare methods, check the sample and verify the report.</p>
-          <p>One agent measures prediction errors while another checks the weather records. Only eight trips took place in rain. Lineup asks if I want to expand the test. I request 32 more rainy trips from the previous month and a separate error estimate for wet days.</p>
-          <p>Across 240 trips, including 40 in rain, the timetable and the model have mean absolute errors of 4.8 and 3.1 minutes. In rain the model still misses by 5.9 minutes. I check the records and accept the report. The conversation leaves the active queue and remains available for later review.</p>
+          <p>I ask One Page to coordinate tonight’s experiments and compare the competition score with the previous version. The router selects the manager and gives me three seconds to undo. The manager finds the Kaggle thread I already delegated and asks its agent to check.</p>
+          <p>The CLI workspace delivers the request to Antigravity on a MacBook, keeping the working directory and conversation history. Lineup handles network routing for the app. The agent checks run B in the background and ends its turn with a queue status.</p>
+          <p>The remote run won’t report back on its own. Under the existing Autopilot grant, the manager schedules a check for 21:15. The same agent retrieves the score without resubmitting. B scored 0.76, up 0.04 from A. The agent saves the comparison and its reply appears in One Page.</p>
         </div>
       </details>
     </div>
@@ -97,8 +97,8 @@
       </article>
       <article>
         <h3 lang="zh">让变化决定下一步</h3><h3 lang="en">Follow what changed</h3>
-        <p lang="zh">实验结果、合作者的回信，甚至一场雨，都可能改变原计划。主管跟踪相关对话，区分哪些工作还在推进、哪些在等外部结果、哪些需要你判断。</p>
-        <p lang="en">A result, a collaborator’s reply or even a rainy day can change the plan. The manager follows related threads and separates work in progress from outside dependencies and decisions that need you.</p>
+        <p lang="zh">实验结果、合作者的回信或新的截止日期，都可能改变原计划。主管跟踪相关对话，区分哪些工作还在推进、哪些在等外部结果、哪些需要你判断。</p>
+        <p lang="en">An experiment, a collaborator’s reply or a new deadline can change the plan. The manager follows related threads and separates work in progress from outside dependencies and decisions that need you.</p>
       </article>
       <article>
         <h3 lang="zh">把决定和依据放在一起</h3><h3 lang="en">Keep decisions close to the evidence</h3>
@@ -118,6 +118,6 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="">Lineup</a><a href="#top"><span lang="zh">回到顶部</span><span lang="en">Back to top</span> ↑</a></footer>
+<footer class="wrap"><a class="brand" href="#top">lineup<span>.</span></a><a href="#top"><span lang="zh">回到顶部</span><span lang="en">Back to top</span> ↑</a></footer>
 </body>
 </html>

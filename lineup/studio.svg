@@ -70,7 +70,11 @@
  <use xlink:href="#shaft" y="15"/><use xlink:href="#shaft" y="-10"/>
  <use xlink:href="#shaft" y="-34"/>
  <path fill="#14583e" d="M-98-41L-9-86Q0-90 9-86L98-41Q112-34 98-27L10 17Q0 22-10 17L-98-27Q-112-34-98-41Z"/>
- <g transform="matrix(1.18 .59 -1.18 .59 -2 -69)" stroke="none" fill="white"><path d="M1 52l8-32h13l-8 32zm18 0 10-40h13L32 52zm18 0L49 4h13L50 52z"/></g>
+ <g transform="matrix(.48 .24 -.48 .24 0 -79)" stroke="none">
+  <rect width="192" height="192" rx="42" fill="#f7f8fa"/>
+  <path d="M60 45v102h63" fill="none" stroke="#1e2532" stroke-width="22" stroke-linejoin="round"/>
+  <circle cx="145" cy="147" r="12" fill="#5366d9"/>
+ </g>
  <g fill="#baf7c8" stroke="none"><circle cx="62" cy="-2" r="3"/><circle cx="73" cy="-7" r="3"/><circle cx="84" cy="-13" r="3"/></g>
 </g>
 <use xlink:href="#foot" x="153" y="293"/><use xlink:href="#bot" transform="translate(153 293) scale(-1 1)"/>
