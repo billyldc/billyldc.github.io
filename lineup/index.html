@@ -17,7 +17,7 @@
   try { lang = localStorage.getItem('site.lang') || lang } catch {}
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 </script>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 <script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
@@ -129,42 +129,48 @@
   </section>
   <section id="architecture" class="demo">
     <div class="wrap">
-      <h2 lang="zh">Lineup 的底层架构</h2>
-      <h2 lang="en">Inside Lineup</h2>
-      <p lang="zh">从 One Page 到云端主管，再到两台 Mac。展开同一张架构图，看看应用怎样选网络线路、llm-router 如何接入模型，以及 Agent 通过哪些接口读资料、派工作、带回结果。</p>
-      <p lang="en">Follow One Page, the cloud hub and two Macs on a single map. See how apps get a network route, how llm-router serves model requests and how agents read context, dispatch work and return results.</p>
+      <h2 lang="zh">从一条消息看 Lineup 的底层架构</h2>
+      <h2 lang="en">Inside Lineup, one message at a time</h2>
+      <p lang="zh">「把消融表里掉分最多的一项，写成一句组会结论。」我没附表格，也没指定设备。跟着这句话，看 Lineup 如何找到 MacBook 上的原对话，把表格交给模型，再把结论带回来。</p>
+      <p lang="en">“Which change hurt our score most? Give me one sentence for the lab meeting.” I didn’t attach the table or pick a device. Follow the message to the thread on my MacBook and see how the answer gets back.</p>
       <div class="theater">
-        <video controls playsinline preload="none" poster="architecture.jpg" src="architecture.mp4" aria-label="Lineup architecture / Lineup 底层架构">
-          <a href="architecture.mp4">Lineup · MP4</a>
+        <video controls playsinline preload="none" poster="architecture.jpg?v=2" src="architecture.mp4?v=2" aria-label="One message through Lineup / 一条消息的生命周期">
+          <a href="architecture.mp4?v=2">Lineup · MP4</a>
         </video>
         <div class="chapters">
-          <button data-time="0"><time>0:00</time><span lang="zh">三端全景</span><span lang="en">System map</span></button>
-          <button data-time="12"><time>0:12</time><span lang="zh">网络与 VPN</span><span lang="en">Network &amp; VPN</span></button>
-          <button data-time="30"><time>0:30</time><span lang="zh">模型路由</span><span lang="en">llm-router</span></button>
-          <button data-time="48"><time>0:48</time><span lang="zh">工具与审批</span><span lang="en">Tools &amp; approvals</span></button>
-          <button data-time="66"><time>1:06</time><span lang="zh">记忆与状态</span><span lang="en">Memory &amp; state</span></button>
-          <button data-time="84"><time>1:24</time><span lang="zh">讲稿如何回传</span><span lang="en">Trace the draft</span></button>
+          <button data-time="0"><time>0:00</time><span lang="zh">One Page 发送</span><span lang="en">One Page</span></button>
+          <button data-time="12"><time>0:12</time><span lang="zh">找到原对话</span><span lang="en">Find a thread</span></button>
+          <button data-time="30"><time>0:30</time><span lang="zh">云端排队</span><span lang="en">Queue a message</span></button>
+          <button data-time="42"><time>0:42</time><span lang="zh">Mac 取件</span><span lang="en">Mac pickup</span></button>
+          <button data-time="54"><time>0:54</time><span lang="zh">模型与 VPN</span><span lang="en">llm-router & VPN</span></button>
+          <button data-time="66"><time>1:06</time><span lang="zh">重启后接续</span><span lang="en">Resume after restart</span></button>
+          <button data-time="72"><time>1:12</time><span lang="zh">核对回执</span><span lang="en">Verify the reply</span></button>
+          <button data-time="84"><time>1:24</time><span lang="zh">回音与原文</span><span lang="en">Open the answer</span></button>
         </div>
       </div>
       <div class="caption">
-        <a href="architecture.jpg" target="_blank" rel="noopener"><span lang="zh">查看高清架构图</span><span lang="en">Open the system map</span> ↗</a>
-        <a href="architecture.mp4" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+        <a href="architecture.jpg?v=2" target="_blank" rel="noopener"><span lang="zh">查看消息路径图</span><span lang="en">Open the route map</span> ↗</a>
+        <a href="architecture.mp4?v=2" download><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
       </div>
       <details>
-        <summary><span lang="zh">阅读架构说明</span><span lang="en">Read the architecture notes</span></summary>
+        <summary><span lang="zh">查看这条消息调用的接口与回执</span><span lang="en">Explore the calls and receipts</span></summary>
         <div lang="zh">
-          <p>我在 One Page 查看项目和提出请求。主管在腾讯云统筹工作，正式看板的变更统一由云端写入。Mac mini 常驻运行专职 Agent 和脚本，MacBook 承接依赖本机文件、桌面和开发环境的工作。两台 Mac 都可以通过 CLI 工作台接续对话。</p>
-          <p><strong>网络与 VPN</strong>　Tailscale 连接云端和个人设备。应用访问外部服务时，网络路由先检查候选线路能否访问目标，再结合 VPN 套餐余量、线路成本和延迟选择。片中的线路和额度均为示例。</p>
-          <p><strong>模型服务</strong>　接入 llm-router 的应用可以通过 HTTP 或 MCP 使用本机模型服务。固定模型接口在调用失败时保留错误。Lineup 汇总各设备上报的账号、剩余额度和连接状态。原生客户端也有独立的调用路径。</p>
-          <p><strong>工具接口</strong>　主管用 <code>hub_read</code> 查上下文，用 <code>dispatch_codex</code> 派发到指定设备和对话。工作台分别记录投递、接收和回复。<code>propose_mail_action</code> 可以生成邮件草稿，正式发送仍由本人批准。</p>
-          <p><strong>记忆与状态</strong>　L0–L3 索引把消息、时间片段、摘要和对话卡片关联起来，主管按活跃程度调整关注频率。回到组会讲稿的例子，设备完成修订后把回复带回 One Page。云端在更新看板进度前核对权限、依据和版本，另行记录保存回执。</p>
+          <p>这是一段基于源码和隔离测试的动画。示例使用一条默认引擎为 Antigravity 的工作台对话。实验表、路由分数、设备和模型响应均为模拟数据。网络部分按代码中的配置路径展示。</p>
+          <p><strong>先找对话。</strong>One Page 先请求 <code>/api/hub/fast-router/route</code>。云端按 14 天窗口取最多 48 张候选卡片，跳过暂停的对话，给部分候选补充近期对话摘要。预留预算后，云端直接调用 DeepSeek，由 <code>submit_fast_route</code> 返回去向。这里唯一候选的示例分数为 0.92，达到 0.78 的门槛，页面留出 3 秒改选或撤回。分数为 0.55 时，页面会让我自己选。</p>
+          <p><strong>再发原话。</strong>倒计时结束后，页面请求 <code>/api/hub/fast-router/dispatch</code>。<code>workspace:macbook:thr-beta</code> 定位设备和对话，<code>lab-42</code> 标识这条消息。工作台核对账号和模型，写入队列，回音记录关联同一个回执编号。这次直接命中原线程，不需要主管转交。</p>
+          <p><strong>Mac 主动领取。</strong>MacBook 通过 Tailscale 内网向 <code>/api/hub/codex-workspace/bridge</code> 发出 <code>poll</code>。领到消息后，工作台将原话放进 <code>prompt</code>，把包含 F1 表的历史消息放进 <code>context</code>。</p>
+          <p><strong>本机提交模型作业。</strong>工作台向本机 llm-router 的 <code>/native-chat/antigravity/turns</code> 提交 <code>workspace:lab-42</code>，保存返回的 <code>job_id</code>。Antigravity CLI 调用 Gemini 时，出网路径取决于应用分流配置。VPN 管理在后台检查可达性、余量、成本和延迟，独立于设备领取消息的内网连接。</p>
+          <p><strong>重启后继续查。</strong>测试中重建设备端工作进程，保留作业日志。新进程用原编号查询 <code>/turns/{job_id}</code>，整次回放只提交了一次模型作业。返回的配置、账号或模型不匹配时，设备将回执标为 <code>unknown</code>。</p>
+          <p><strong>回到原对话。</strong>设备通过 <code>result</code> 交回回复，云端把 <code>lab-42</code> 记为 <code>done</code>。当页面可见且有活跃消息时，One Page 每 5 秒查询 <code>/api/hub/one-page/echoes</code>。这次回音只显示本轮完成。打开原工作区，才看到完整结论和来源表格。</p>
         </div>
         <div lang="en">
-          <p>One Page is where I make requests and check progress. The manager coordinates work in Tencent Cloud, where the hub records board changes. A Mac mini hosts always-on agents and scripts. A MacBook handles local files, desktop apps and development. The CLI workspace can resume threads on either Mac.</p>
-          <p><strong>Network and VPN.</strong> Tailscale connects the cloud and my devices. For outbound traffic, the network router checks whether a route works for the app, then weighs remaining data, cost and latency. The routes and quotas in the film are illustrative.</p>
-          <p><strong>Model service.</strong> Apps can use HTTP or MCP to access their local llm-router. Pinned calls return an error if the selected model fails. Lineup collects account, quota and connectivity snapshots across devices. Native clients can also have their own model connections.</p>
-          <p><strong>Agent tools.</strong> The manager uses <code>hub_read</code> to look up context and <code>dispatch_codex</code> to send work to a device and thread. Dispatch, receipt and reply are tracked separately. The <code>propose_mail_action</code> tool can draft a message. Sending it requires my approval.</p>
-          <p><strong>Memory and state.</strong> The L0–L3 index links messages, time segments, summaries and thread cards. The manager checks active threads more often. In the lab meeting example the device returns its reply to One Page. The hub checks permission, evidence and version before updating board progress and recording a separate save receipt.</p>
+          <p>This animation follows an isolated replay of a workspace thread configured for Antigravity. The scores, routing response, device and model responses are simulated. The network diagram shows the configured path.</p>
+          <p><strong>Find the thread.</strong> One Page calls <code>/api/hub/fast-router/route</code> with a 14-day window. The hub reads up to 48 cards, skips paused threads and adds recent turn summaries for selected candidates. It reserves budget and calls DeepSeek directly. The single match returned by <code>submit_fast_route</code> scores 0.92, above the 0.78 threshold. I have three seconds to change or cancel. A score of 0.55 leaves the choice to me.</p>
+          <p><strong>Send the message.</strong> The second call to <code>/api/hub/fast-router/dispatch</code> carries the text and two identifiers. <code>workspace:macbook:thr-beta</code> names the destination. <code>lab-42</code> tracks the message. The workspace verifies the account and model, queues the command and returns a receipt. This path goes directly to the existing thread.</p>
+          <p><strong>Pick up the command.</strong> The MacBook polls <code>/api/hub/codex-workspace/bridge</code> over Tailscale. The new question goes into <code>prompt</code>. An earlier message containing the F1 table goes into <code>context</code>.</p>
+          <p><strong>Run the model.</strong> The Mac submits <code>workspace:lab-42</code> to the local llm-router at <code>/native-chat/antigravity/turns</code> and saves the returned <code>job_id</code>. When configured, outbound calls from the Antigravity CLI to Gemini use the app’s VPN route. A background service checks reachability, data allowance, cost and latency.</p>
+          <p><strong>Resume after restart.</strong> In the replay, a new worker reads the local journal and checks <code>/turns/{job_id}</code>. Only one turn was submitted. A mismatched profile, account or model would leave the receipt marked <code>unknown</code>.</p>
+          <p><strong>Read the result.</strong> The Mac returns the reply through the bridge. The hub marks <code>lab-42</code> as <code>done</code>. While visible with active messages, One Page checks <code>/api/hub/one-page/echoes</code> every five seconds. Here the echo reports completion. The full answer appears alongside the table in the original thread.</p>
         </div>
       </details>
     </div>
