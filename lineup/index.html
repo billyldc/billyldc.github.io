@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lineup — A personal operating system for working with AI</title>
-<meta name="description" content="Dongchen Li’s personal project for coordinating AI agents across conversations and tasks. Three short films show how Lineup coordinates agents, connects devices and uses Ego Lite to search for flights.">
+<title>How one email wakes up Lineup · Backend architecture</title>
+<meta name="description" content="Trace a meeting change through Lineup’s backend and agent harness in 96 seconds. Three clocks govern mail sync, event polling and hourly review. At 08:00 a Mac mini picks up the writing command."
+      data-zh="用 96 秒看懂 Lineup 的后端与 Harness 架构。三个时钟控制邮件采集、事件轮询和小时汇总。主管改期并保存预约，周五 08:00 由 Mac mini 领取写周报的命令。">
 <meta name="author" content="Dongchen Li">
-<meta property="og:title" content="Lineup by Dongchen Li">
-<meta property="og:description" content="Follow one request, watch three projects run in parallel and follow a flight search through Lineup and Ego Lite.">
+<meta property="og:title" content="How one email wakes up Lineup" data-zh="一封改期邮件，如何唤醒 Lineup">
+<meta property="og:description" content="A 96-second local simulation and sequence diagram follow one email from Apple Mail through Lineup’s event log, manager and scheduler to the original report thread on a Mac mini."
+      data-zh="用 96 秒本地模拟和一张后端时序图，追踪青禾周会的改期邮件如何从 Apple Mail 进入事件库，经主管改期、预约，再由 Mac mini 在原对话里起草周报。">
 <meta property="og:image" content="https://billyldc.github.io/lineup/cover.jpg?v=3">
 <meta property="og:url" content="https://billyldc.github.io/lineup/">
 <link rel="canonical" href="https://billyldc.github.io/lineup/">
@@ -17,14 +19,15 @@
   try { lang = localStorage.getItem('site.lang') || lang } catch {}
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 </script>
-<link rel="stylesheet" href="site.css?v=5">
-<script defer src="site.js?v=3"></script>
+<link rel="stylesheet" href="site.css?v=7">
+<script defer src="site.js?v=5"></script>
 </head>
 <body id="top">
 <header class="wrap">
   <a class="brand" href="#top">lineup<span>.</span></a>
   <nav>
-    <a href="#film"><span lang="zh">项目演示</span><span lang="en">Demos</span></a>
+    <a href="#change"><span lang="zh">项目演示</span><span lang="en">Demos</span></a>
+    <a href="#flow"><span lang="zh">架构图</span><span lang="en">Architecture</span></a>
     <a href="#ideas"><span lang="zh">设计理念</span><span lang="en">Principles</span></a>
     <a href="#about"><span lang="zh">关于</span><span lang="en">About</span></a>
   </nav>
@@ -36,18 +39,128 @@
 <main>
   <section class="hero wrap">
     <div>
-      <h1>lineup<span>.</span></h1>
-      <h2 lang="zh">个人智能操作系统</h2>
-      <h2 lang="en">A personal OS for working with AI</h2>
-      <p lang="zh">在 One Page 留下一句话。Lineup 找到各个项目的 Agent，让它们在不同设备上并行工作，需要协作时再把结果交给彼此。</p>
-      <p lang="en">Send one message in One Page. Lineup finds the agents working on your projects, keeps them moving in parallel across devices and passes results between them.</p>
+      <div class="eyebrow"><span lang="zh">个人智能操作系统</span><span lang="en">A personal OS for working with AI</span></div>
+      <h1><span lang="zh">你还没开口，<br>Lineup 就能发现<br><em>与你有关的变化</em></span><span lang="en">Before you ask, Lineup spots <em>changes that matter to you.</em></span></h1>
+      <p lang="zh">周四下午收到一封改期邮件，为什么 Mac mini 会在周五 08:00 开始写周报？跟着这封邮件，看云端脚本怎样记录变化，主管怎样把工作交回原对话。</p>
+      <p lang="en">On Thursday afternoon, an email moves Friday’s meeting up four hours. Why does a Mac mini start drafting a report at 08:00? Follow the email as cloud scripts log the change and the manager schedules work in the original thread.</p>
       <div class="actions">
+        <a class="watch primary" href="#change"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">看后端时序</span><span lang="en">Backend tour</span><small>1:36</small></a>
+        <a class="flow-link" href="#harness"><span lang="zh">后端时序图</span><span lang="en">Sequence diagram</span> ↓</a>
+      </div>
+      <div class="more-demos">
         <a class="watch" href="#film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">单个项目</span><span lang="en">One project</span><small>1:04</small></a>
         <a class="watch" href="#parallel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">多项目协作</span><span lang="en">In parallel</span><small>1:12</small></a>
         <a class="watch" href="#architecture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.6-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 4 17Z"/></svg><span lang="zh">底层架构</span><span lang="en">Architecture</span><small>1:36</small></a>
       </div>
     </div>
     <img class="studio" src="studio.svg?v=2" width="680" height="540" alt="">
+  </section>
+  <section id="change" class="demo">
+    <div class="wrap">
+      <h2 lang="zh">一封改期邮件，如何唤醒 Lineup</h2>
+      <h2 lang="en">How one email wakes up Lineup</h2>
+      <p lang="zh">青禾周会提前了四小时。Lineup 的 Harness 里，三个时钟分别决定何时收邮件、查新事件、把汇总交给主管。周报几点开写，由主管单独预约。</p>
+      <p lang="en">The Qinghe meeting moves up four hours. Three clocks in Lineup’s harness govern mail sync, event polling and hourly review of this thread. The manager schedules the writing separately.</p>
+      <div class="theater">
+        <video controls playsinline preload="metadata" poster="change.jpg?v=harness1" src="change.mp4?v=harness1" aria-label="一封改期邮件，如何唤醒 Lineup / How one email wakes up Lineup">
+          <a href="change.mp4?v=harness1">Lineup · MP4</a>
+        </video>
+        <div class="chapters">
+          <button data-time="0"><time>0:00</time><span lang="zh">一封信，三个时钟</span><span lang="en">Three clocks</span></button>
+          <button data-time="8"><time>0:08</time><span lang="zh">只读拉取邮件</span><span lang="en">Read-only mail sync</span></button>
+          <button data-time="20"><time>0:20</time><span lang="zh">重读不重复入库</span><span lang="en">Two reads, one event</span></button>
+          <button data-time="32"><time>0:32</time><span lang="zh">轮询与按小时汇总</span><span lang="en">Polls and batches</span></button>
+          <button data-time="44"><time>0:44</time><span lang="zh">主管改写截止时间</span><span lang="en">Update the deadline</span></button>
+          <button data-time="58"><time>0:58</time><span lang="zh">保存一次性预约</span><span lang="en">Save a one-time run</span></button>
+          <button data-time="72"><time>1:12</time><span lang="zh">Mac mini 领取命令</span><span lang="en">Mac mini picks up C7</span></button>
+          <button data-time="84"><time>1:24</time><span lang="zh">核对回执与草稿</span><span lang="en">Receipt and draft</span></button>
+        </div>
+      </div>
+      <div class="caption">
+        <span lang="zh">96 秒本地模拟。邮件、任务与示例标识均为虚构，未使用真实账户数据，未外发。</span>
+        <span lang="en">96-second local simulation. The email, task and identifiers are fictional. No account data was used or email sent.</span>
+        <a href="change.mp4?v=harness1" download="change.mp4"><span lang="zh">下载视频</span><span lang="en">Download video</span> ↓</a>
+        <span class="unavailable" hidden><span lang="zh">视频暂不可用，当前为文字版。</span><span lang="en">Video unavailable. Showing the walkthrough.</span></span>
+      </div>
+      <details>
+        <summary><span lang="zh">阅读八章文字版</span><span lang="en">Read all eight chapters</span></summary>
+        <div class="story">
+          <p>
+            <time>0:00</time>
+            <span lang="zh">周四下午，没人向 Lineup 提问。「青禾周会」会话里来了一封邮件：「周五 14:00 改 10:00，会前半小时交周报，请确认。」三个时钟分别控制采集、轮询和汇总。</span>
+            <span lang="en">It’s Thursday afternoon. No one has asked Lineup anything. An email arrives in the Qinghe thread. “Friday’s meeting has moved from 14:00 to 10:00. Submit your weekly report half an hour beforehand. Please confirm.” Three clocks control sync, polling and review.</span>
+          </p>
+          <p>
+            <time>0:08</time>
+            <span lang="zh">上轮同步结束 5 分钟后，云端 systemd 的 <code>lineup-social-mail.timer</code> 启动 <code>social_mail_sync.py</code>。脚本通过受限的 SSH 只读桥，从 Mac mini 的 Apple Mail 拉取已选会话的增量，不直连 IMAP。</span>
+            <span lang="en">Five minutes after the last sync ends, the cloud systemd timer <code>lineup-social-mail.timer</code> starts <code>social_mail_sync.py</code>. It pulls changes from selected Apple Mail threads on the Mac mini over a restricted, read-only SSH bridge. There’s no direct IMAP connection.</span>
+          </p>
+          <p>
+            <time>0:20</time>
+            <span lang="zh"><code>social_archive.ingest</code> 把邮件写入 <code>social.db</code>，同时保存采集游标。邮件 M42 首次插入 <code>messages</code>，触发一条事件 <code>message_events.seq=318</code>。再读 M42，<code>INSERT OR IGNORE</code> 新增 0 行，没有第二条事件。</span>
+            <span lang="en"><code>social_archive.ingest</code> writes to <code>social.db</code> and saves the sync cursor. Inserting email M42 into <code>messages</code> triggers one event, <code>message_events.seq=318</code>. On a second read of M42, <code>INSERT OR IGNORE</code> adds zero rows and generates no further event.</span>
+          </p>
+          <p>
+            <time>0:32</time>
+            <span lang="zh">采集游标记着邮件拉到哪里。关注进度记着事件读到哪一条。<code>worker.py</code> 约每 30 秒调用 <code>watch_threads.tick</code>，按序号查新增。已关注的会话 T2 每小时汇总一次，到点前只积累消息，无需每轮调用模型。</span>
+            <span lang="en">The sync cursor marks the last mail fetched. A separate position tracks the last event read for a watched thread. About every 30 seconds, <code>worker.py</code> runs <code>watch_threads.tick</code> to check for new events in sequence. Until T2’s hourly review, it simply collects messages without calling a model.</span>
+          </p>
+          <p>
+            <time>0:44</time>
+            <span lang="zh">汇总到期，<code>dispatch_due</code> 把 <code>wt-batch</code> 工单写入 <code>hub_jobs</code>。主管 <code>manager_v3</code> 对照 <code>l0_memory</code> 上下文、邮件原文和青禾项目，找到原任务「提交周报」。读过 <code>revision</code> 后，主管按授权把 <code>due_at</code> 从周五 13:30 改到 09:30，正好比开会早 30 分钟。<code>board_events</code> 留下记录，可撤销。</span>
+            <span lang="en">At review time, <code>dispatch_due</code> puts a <code>wt-batch</code> job in <code>hub_jobs</code>. The manager, <code>manager_v3</code>, uses context from <code>l0_memory</code>, the original email and the Qinghe project to find the existing “Submit weekly report” task. It reads the <code>revision</code> and, with permission, changes <code>due_at</code> from Friday 13:30 to 09:30, half an hour before the meeting. The entry in <code>board_events</code> lets me undo the change.</span>
+          </p>
+          <p>
+            <time>0:58</time>
+            <span lang="zh">12:00 才开写就晚了。主管撤回自己在开启托管前提交的 12:00 待批申请，已批准的计划不能叫停。周报原对话已开启 24 小时托管。主管从 09:30 倒推原先预留的 90 分钟，用 <code>dispatch_codex</code> 持久化一次性预约，<code>next_run_at</code> 设为周五 08:00。已预约，还没动笔。</span>
+            <span lang="en">A 12:00 start would miss the deadline. The manager withdraws its own pending request filed before I enabled Autopilot. It can’t stop an approved plan. With 24-hour Autopilot now active in the original report thread, the manager counts back the same 90 minutes from 09:30. It uses <code>dispatch_codex</code> to save a one-time run with <code>next_run_at</code> set to Friday 08:00. Writing hasn’t started.</span>
+          </p>
+          <p>
+            <time>1:12</time>
+            <span lang="zh">快进到周五 08:00。<code>worker.py</code> 的 <code>tick_scheduled</code> 复核时间和托管授权。托管暂停就不投递。本例检查通过，<code>queue_command</code> 生成命令 C7，指定 Mac mini 工作台里的周报原对话，由设备领取。</span>
+            <span lang="en">Friday, 08:00. In <code>worker.py</code>, <code>tick_scheduled</code> rechecks the time and the Autopilot grant. Pausing Autopilot blocks dispatch. Here the checks pass, so <code>queue_command</code> creates command C7 for the original report thread in the Mac mini workspace. The Mac picks it up.</span>
+          </p>
+          <p>
+            <time>1:24</time>
+            <span lang="zh"><code>finish</code> 是命令 C7 的回执，不能据此判断周报已写完。另查原对话里的实际回复，才确认本次模拟已生成草稿。One Page 的「主管动态」列出改期、预约和结果。外发仍等我确认，演示停在批准前。</span>
+            <span lang="en"><code>finish</code> acknowledges command C7. A separate check of the actual reply in the original thread confirms the simulated report draft is ready. The manager’s feed on One Page shows the deadline change, scheduled run and result. The demo stops before I approve sending anything.</span>
+          </p>
+        </div>
+      </details>
+      <a id="harness" href="harness.svg" target="_blank" rel="noopener">
+        <h3><span lang="zh">Harness 后端时序图</span><span lang="en">Harness sequence</span></h3>
+        <span><span lang="zh">放大查看</span><span lang="en">Enlarge</span> ↗</span>
+        <img src="harness.svg" width="1120" height="640" loading="lazy" alt="从 Mac mini 只读采集到云端汇总，再由设备领取写作命令 / Read-only sync from the Mac mini, cloud review and command pickup">
+      </a>
+      <details id="handoff-check">
+        <summary><span lang="zh">交接没确认，邮件会丢吗？</span><span lang="en">What if the handoff goes unconfirmed?</span></summary>
+        <p lang="zh">我们断开网络，在空白测试库中重复导入同一封虚构邮件。第一次新增一条事件，第二次新增零条。模拟推进时间，第一分钟没有工单，小时汇总到期后才排队。</p>
+        <p lang="zh">接着让交接检查暂时返回失败。此时 <code>last_polled_seq</code> 已到 1，<code>last_consumed_seq</code> 仍为 0，消息还在等处理。恢复检查后，两个序号才都变成 1。再查一轮，库里仍只有一张主管工单。</p>
+        <p lang="zh">复测到主管收件为止，未调用模型。片中的改期判断、预约和写作结果均为模拟。</p>
+        <p lang="en">In an offline test with an empty database, we imported one fictional email twice. The first import added one event. The second added none. With a simulated clock, no job was queued in the first minute. The hourly review made it eligible.</p>
+        <p lang="en">We forced the handoff check to fail. The poll cursor (<code>last_polled_seq</code>) reached 1 while the consumption cursor (<code>last_consumed_seq</code>) stayed at 0. The message remained pending. After we restored the check, both read 1. One more poll left exactly one manager job in the database.</p>
+        <p lang="en">The test stopped at the queue without invoking a model. The scheduling decisions and writing results in the film are simulated.</p>
+      </details>
+    </div>
+  </section>
+  <section id="flow" class="wrap">
+    <div class="flow-copy">
+      <h2 lang="zh">Lineup 怎么判断变化与你有关？</h2>
+      <h2 lang="en">How does Lineup know what affects you?</h2>
+      <h3 lang="zh">你提问，或新消息先到</h3><h3 lang="en">A question or a new message</h3>
+      <p lang="zh">你可以在 One Page 手动提问，Lineup 会找到相关对话。也可以授权它关注指定的微信、邮件或工作台对话。新消息到达后，即使你没开口，Lineup 也能主动跟进。</p>
+      <p lang="en">Ask in One Page and Lineup finds the relevant conversation. You can also give Lineup permission to follow specific WeChat, email or workspace threads. A new message can start a check on its own.</p>
+      <h3 lang="zh">你决定多久看一次</h3><h3 lang="en">You set the schedule</h3>
+      <p lang="zh">每条关注的对话都能单独设置节奏（<code>watch_threads</code>）。可以按分钟合并连续消息，或每小时、每日集中筛选。选「仅归档」只保存消息，不触发主动跟进。处理时间取决于消息同步和所选节奏，不保证实时。</p>
+      <p lang="en">Each thread has its own schedule (<code>watch_threads</code>). Group messages by the minute or review them hourly or daily. Archive only saves messages without triggering a follow-up. Timing depends on sync and the schedule you choose. Checks can be delayed.</p>
+      <h3 lang="zh">先看影响，再按权限处理</h3><h3 lang="en">Check the impact and the permissions</h3>
+      <p lang="zh">Lineup 结合记忆和项目进展，判断哪件事受到影响。它可以在授权范围内更新事项。读取消息的授权不包含对外发送、改签或付款。需要你放行时，它会列出依据和建议，等你确认后再执行。</p>
+      <p lang="en">Lineup uses its memory and project history to see which plans are affected. It can update items within your permissions. Reading a message gives it no authority to send a reply, change a ticket or pay. When it needs approval, it shows the evidence and waits for your go-ahead.</p>
+    </div>
+    <a class="diagram" href="flow.svg" target="_blank" rel="noopener">
+      <img src="flow.svg" width="440" height="560" alt="Lineup 工作流程 / How Lineup works">
+      <span lang="zh">单独查看架构图</span><span lang="en">Open the diagram</span> ↗
+    </a>
   </section>
   <section id="film" class="demo">
     <div class="wrap">

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="title description">
+  <title id="title">Lineup Harness · 青禾周会改期后端时序 / Qinghe meeting change sequence</title>
+  <desc id="description">上轮结束五分钟后，云端通过只读 SSH 从 Mac mini 的 Apple Mail 获取 M42。事件 318 只入库一次。worker 约每 30 秒轮询，T2 每小时汇总给主管。主管把截止时间改到 09:30，另约周五 08:00。复核托管后，Mac mini 领取 C7。命令回执和原对话草稿分别核对，外发待批。 Five minutes after sync ends, the cloud reads M42 from Apple Mail over read-only SSH. Event 318 is recorded once. The worker polls about every 30 seconds. T2 batches hourly. The manager sets a 09:30 deadline and schedules a one-time run at 08:00 on Friday. After an Autopilot check, the Mac picks up C7. The receipt and the draft in the original thread are checked separately. Sending awaits approval.</desc>
+  <style>
+    text { font: 16px "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #35594d; text-anchor: middle; font-variant-numeric: tabular-nums }
+    .brand { font: 800 25px system-ui, sans-serif; fill: #242d3c }
+    .label { font-size: 18px; font-weight: 600; fill: #102e25 }
+    .key { font-size: 21px; font-weight: 600; fill: #15583e }
+    .left { text-anchor: start }
+    .light { fill: white }
+    .code { font: 15px Menlo, Consolas, monospace; fill: #102e25 }
+    .rule { fill: none; stroke: #d8e4dc; stroke-width: 1.5 }
+    .line { fill: none; stroke: #94b6a6; stroke-width: 1.5; stroke-dasharray: 4 5 }
+    .transfer { fill: none; stroke: #18724f; stroke-width: 2; marker-start: url(#dot); marker-end: url(#arrow) }
+    .icon { fill: none; stroke: #18724f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <defs>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5">
+      <circle cx="5" cy="5" r="4" fill="#18724f"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#18724f"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="640" fill="white"/>
+  <text class="brand left" x="28" y="40">lineup<tspan fill="#5366d9">.</tspan></text>
+  <text class="label left" x="142" y="39">Harness  ·  青禾周会改期 / Qinghe meeting change</text>
+  <text x="985" y="39">本地模拟 · Local simulation</text>
+
+  <rect x="16" y="60" width="1088" height="48" rx="10" fill="#e8f3ec"/>
+  <path d="M357 60h737q10 0 10 10v28q0 10-10 10H357Z" fill="#15583e"/>
+  <text class="label left" x="28" y="91">时钟 · Clocks</text>
+  <text class="label" x="224" y="91">Mac mini</text>
+  <text class="label light" x="490" y="91">云端脚本 · Cloud scripts</text>
+  <text class="label light" x="754" y="91">存储 · Storage</text>
+  <text class="label light" x="1018" y="91">主管 · manager_v3</text>
+
+  <rect x="16" y="441" width="1088" height="139" rx="10" fill="#f1f7f3"/>
+  <path class="rule" d="M28 215H1092M28 291H224M490 291H1092"/>
+  <path class="line" d="M224 108V566M490 108V566M754 108V478M1018 108V424"/>
+
+  <!-- The cloud requests changes. Mail data travels back to the cloud. -->
+  <circle cx="41" cy="138" r="13" fill="#15583e"/>
+  <text class="light" x="41" y="144">1</text>
+  <text class="label left" x="64" y="144">采集 · systemd</text>
+  <text class="left" x="28" y="171">上轮结束后 5 分钟</text>
+  <text class="left" x="28" y="194">5 min after sync ends</text>
+  <text x="357" y="143">只读 SSH · Read-only SSH</text>
+  <path class="transfer" d="M490 155H224"/>
+  <text class="label" x="357" y="186">Apple Mail · M42</text>
+  <path class="transfer" d="M224 198H490"/>
+  <text class="code" x="622" y="139">lineup-social-mail.timer</text>
+  <text class="code" x="622" y="162">social_mail_sync.py</text>
+  <text class="code" x="622" y="186">social_archive.ingest</text>
+  <path class="transfer" d="M490 198H754"/>
+  <text x="886" y="139">social.db + 采集游标 / cursor</text>
+  <text class="code" x="886" y="163">message_events.seq=318</text>
+  <text x="886" y="187">重读新增 0 行 · Reread +0</text>
+
+  <rect x="244" y="235" width="226" height="186" rx="12" fill="#f1f7f3"/>
+  <g class="icon">
+    <rect x="342" y="254" width="30" height="21" rx="3"/>
+    <path d="m343 257 14 10 14-10"/>
+  </g>
+  <text class="label" x="357" y="304">青禾周会 · Qinghe</text>
+  <text class="key" x="357" y="335">Fri 14:00 → 10:00</text>
+  <text x="357" y="364">会前半小时交周报</text>
+  <text x="357" y="388">Report due 30 min before</text>
+
+  <circle cx="41" cy="241" r="13" fill="#15583e"/>
+  <text class="light" x="41" y="247">2</text>
+  <text class="label left" x="64" y="247">轮询 · Poll</text>
+  <text class="left" x="28" y="273">worker.py · ≈ 30 s</text>
+  <text class="code" x="622" y="241">watch_threads.tick</text>
+  <text x="622" y="264">按序号读 · Read by seq</text>
+  <path class="transfer" d="M754 276H490"/>
+  <text x="886" y="245">T2 未到期只积累</text>
+  <text x="886" y="269">Buffer T2 until review</text>
+
+  <!-- The deadline and the one-time start are separate writes. -->
+  <circle cx="41" cy="315" r="13" fill="#15583e"/>
+  <text class="light" x="41" y="321">3</text>
+  <text class="label left" x="64" y="321">汇总 · Batch</text>
+  <text class="left" x="28" y="347">T2 每小时 · Hourly</text>
+  <text class="code" x="622" y="320">dispatch_due · wt-batch</text>
+  <path class="transfer" d="M490 332H754"/>
+  <text class="code" x="886" y="320">hub_jobs</text>
+  <path class="transfer" d="M754 332H1018"/>
+  <text x="622" y="365">board_events · 可撤销 / Undo</text>
+  <text class="label" x="886" y="365">due_at  13:30 → 09:30</text>
+  <path class="transfer" d="M1018 377H754"/>
+  <text x="622" y="410">dispatch_codex · −90 min</text>
+  <text class="label" x="886" y="410">next_run_at  Fri 08:00</text>
+  <path class="transfer" d="M1018 422H754"/>
+
+  <text class="label left" x="28" y="477">周五 · Friday</text>
+  <text class="key left" x="28" y="511">08:00</text>
+  <text class="left" x="28" y="548">一次性 · One time</text>
+  <text class="code" x="622" y="466">tick_scheduled</text>
+  <path class="transfer" d="M754 478H490"/>
+  <text x="927" y="471">复核时间和托管 · Check time + Autopilot</text>
+  <text x="927" y="496">暂停不投递 · Skip if paused</text>
+  <text class="code" x="622" y="510">queue_command · C7</text>
+  <text class="label" x="357" y="510">工作台领取 · Pick up C7</text>
+  <path class="transfer" d="M490 522H224"/>
+  <text x="357" y="552">finish · C7 命令回执 / Receipt</text>
+  <path class="transfer" d="M224 564H490"/>
+  <text class="left" x="518" y="553">另查原对话确认草稿 · Verify the draft in the original thread</text>
+
+  <text class="label left" x="28" y="617">One Page · 主管动态 / Manager feed</text>
+  <text x="548" y="617">改期、预约、草稿 · Deadline, schedule, draft</text>
+  <rect x="760" y="590" width="344" height="40" rx="10" fill="#fff4df"/>
+  <text class="label" x="932" y="617">外发待确认 · Sending awaits approval</text>
+</svg>
